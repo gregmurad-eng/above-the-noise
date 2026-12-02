@@ -70,10 +70,10 @@
       "basis": "Nvidia's Aug 17 8-K disclosed a residual-value guaranty capped at $105B for 4.25 GW of IT load at SB Energy's PORTS-Pike site in Ohio, with OpenAI as anchor tenant on a 20-year lease and a $1.5B equity investment into SB Energy. Huang framed it publicly as 'securing long-lived infrastructure' rather than as vendor financing, and told analysts the site could support $150-200B of GPU revenue per hardware generation. Every other frontier lab has the same balance-sheet gap Amodei has been public about, and Nvidia has the same reason to lock those labs in on other sites before AMD's MI400 launch reshuffles the buyer pool.",
       "horizon": "2026-11-30",
       "test": "A primary-source SEC filing (10-Q, 10-K, 8-K) or company press release dated on or before 2026-11-30 from Nvidia, AMD, or Intel disclosing a residual-value guaranty, take-or-pay purchase commitment, or lease-payment guaranty totaling $10B or more, attached to a data-centre lease whose named tenant is a frontier AI lab OTHER than OpenAI. Routine GPU supply contracts, cloud-provider commitments (AWS, Azure, GCP, Oracle) where the tenant is the cloud, and equity investments without an accompanying financial guaranty do not count.",
-      "status": "OPEN",
-      "graded_on": null,
-      "verdict": null,
-      "evidence": null
+      "status": "GRADED",
+      "graded_on": "2026-12-02",
+      "verdict": "MISS",
+      "evidence": "Horizon 2026-11-30 passed with no primary-source SEC filing or press release from Nvidia, AMD, or Intel disclosing a residual-value guaranty, take-or-pay commitment, or lease-payment guaranty of $10B+ attached to a data-centre lease whose named tenant is a frontier AI lab other than OpenAI. Silent status quo on the stated test; graded MISS."
     },
     {
       "id": "2026-08-19-1",
@@ -82,10 +82,10 @@
       "basis": "OpenAI began global rollout of ChatGPT for Teens on Aug 18: distinct 13-17 tier, automatic age routing (self-declared and predicted), default Study Mode, hard content limits, anti-parasocial guardrail (no terms of endearment, no 'I have feelings'), and parental controls (Quiet Hours, Study Hours, safety alerts). Same day, opening arguments began in Oakland federal court in the 29-state child-safety trial against Meta, testing platform-liability theory against Section 230-era design choices. The trial arc + the plaintiffs' bar starting to circle foundation-model vendors + the EU AI Office transparency posture together make 'we do not offer age-tiered protections' an increasingly unhedged legal exposure. Every other frontier lab has both the incentive and the assets to match the OpenAI reference within the fast-follow window.",
       "horizon": "2026-11-30",
       "test": "A primary-source blog post, press release, or product page from any of the named labs (Anthropic, Google DeepMind, xAI, Meta, or Mistral) dated on or before 2026-11-30, announcing (a) a product experience specifically marketed for users under 18 AND (b) exposing parental oversight controls (quiet hours, activity alerts, mode-defaults, or equivalent). Generic content-moderation policy updates, existing enterprise/education tiers, third-party integrations that add controls without a dedicated under-18 product surface, and safety-posture blog posts without a shipping product do not count.",
-      "status": "OPEN",
-      "graded_on": null,
-      "verdict": null,
-      "evidence": null
+      "status": "GRADED",
+      "graded_on": "2026-12-02",
+      "verdict": "HIT",
+      "evidence": "xAI's X launched its first parental controls for teenagers aged 13-17 on 2026-11-26, a dedicated under-18 product surface (supervision mode, teen-parent linked accounts) with explicit parental oversight controls - approval for new followers, weekly time reports and daily limits, DM sender controls, feed-limiter and word filters. Primary source: https://help.x.com/en/safety-and-security/parental-controls-for-teens. xAI is on the named list."
     },
     {
       "id": "2026-08-22-1",
@@ -118,10 +118,10 @@
       "basis": "Broadcom is arranging $70-80B in debt (potentially up to $100B) to finance custom AI-chip capacity for Anthropic and other lab customers, with Blackstone and Apollo as anchor lenders, extending the June Broadcom-Apollo-Blackstone-Anthropic $35B partnership targeting 20+ GW of compute for top AI labs by 2028 (CNBC/Bloomberg Aug 20-21). Nvidia's Aug 17 $105B residual-value guaranty for OpenAI's Ohio site was the same story on the general-purpose GPU side. The debt market is now underwriting AI-lab commitments, and every other frontier lab has both the incentive (differentiate from Nvidia lock-in, defensive supply diversity) and the capital access to move. Anthropic's expected end-of-August S-1 filing will make the revenue durability case in hard numbers, which further de-risks the debt underwrite for peers.",
       "horizon": "2026-11-30",
       "test": "A primary-source press release, blog post, or SEC filing (10-Q, 10-K, 8-K) dated on or before 2026-11-30 from OpenAI, Google DeepMind, xAI, Meta, or Mistral disclosing (a) a custom-silicon co-development agreement OR (b) a debt-backed chip-capacity commitment of $10B or more, in either case with a non-Nvidia ASIC vendor (Broadcom, AMD's ASIC business, Marvell, or a comparable custom-silicon vendor). Routine Nvidia GPU commitments, cloud-provider deals where the named tenant is the hyperscaler (AWS, Azure, GCP, Oracle), further Anthropic-Broadcom increments, and equity investments without an accompanying financial guaranty or capacity commitment do not count.",
-      "status": "OPEN",
-      "graded_on": null,
-      "verdict": null,
-      "evidence": null
+      "status": "GRADED",
+      "graded_on": "2026-12-02",
+      "verdict": "MISS",
+      "evidence": "Horizon 2026-11-30 passed with no primary-source press release, blog post, or SEC filing from OpenAI, Google DeepMind, xAI, Meta, or Mistral disclosing a custom-silicon co-development agreement or a $10B+ debt-backed chip-capacity commitment with a non-Nvidia ASIC vendor. The Broadcom-Anthropic template was not matched by a second frontier lab in the window. Graded MISS."
     },
     {
       "id": "2026-08-25-1",
@@ -178,10 +178,10 @@
       "basis": "U.S. District Judge Rita Lin's 59-page order on Aug 28 held that Defense Secretary Pete Hegseth's designation of Anthropic as a national-security supply-chain risk violated both the First Amendment and Fifth Amendment due-process protections, and required the government to withdraw the directives. The ruling gives every other frontier lab written federal-court authority that a written refusal to enable specific state-security use cases cannot lawfully trigger a supply-chain blacklist. In parallel, Nvidia paused its AI Compute Partnership under WSJ-reported antitrust concerns about controlling which end customers may lease its GPUs, and SemiAnalysis published Jalape\u00f1o specs showing OpenAI's first Broadcom-built inference ASIC posts a 1.5-1.9x perf-per-watt lead over Nvidia Rubin. The three moves together tell one story: control-of-compute chokepoints \u2014 Pentagon leverage over lab customers, Nvidia leverage over cloud customers, single-vendor silicon lock-in \u2014 are all being contested at the same time. Public use-case carve-outs are the cheapest, most legible way for a lab to lock in the legal-defensibility side of that shift, and each of the named peers has both the platform reach and the enterprise-buyer pressure to move.",
       "horizon": "2026-11-30",
       "test": "A primary-source acceptable-use policy update, model card, blog post, or press release from OpenAI, Google DeepMind, xAI, Meta, or Mistral dated on or before 2026-11-30 that explicitly names a specific government or military use case (mass surveillance, autonomous weapons targeting, lethal autonomy, or the equivalent) the lab publicly refuses to enable, as company policy rather than a private contractual carve-out. Existing generic 'we prohibit misuse' language, existing bans on unlawful conduct, policy updates without a named government/military use case, and non-public contractual side letters do not count. The named refusal must be new or newly specified relative to the lab's 2026-08-28 published policy state.",
-      "status": "OPEN",
-      "graded_on": null,
-      "verdict": null,
-      "evidence": null
+      "status": "GRADED",
+      "graded_on": "2026-12-02",
+      "verdict": "MISS",
+      "evidence": "Horizon 2026-11-30 passed with no primary-source acceptable-use policy update, model card, or press release from OpenAI, Google DeepMind, xAI, Meta, or Mistral naming a specific government/military use case (mass surveillance, autonomous weapons targeting, lethal autonomy) as public company policy. Judge Lin's First-Amendment ruling in Anthropic v. DoD did not travel to the other labs' public AUPs within the window. Graded MISS."
     },
     {
       "id": "2026-08-30-1",
@@ -190,10 +190,10 @@
       "basis": "Amazon posted a shutdown notice on mturk.com this week (CNBC first-reported Aug 25) closing Mechanical Turk on Sept 30, 2026, along with SageMaker Ground Truth and Amazon Augmented AI \u2014 exiting the human-in-the-loop data-infrastructure business entirely. At its peak MTurk served 500,000+ workers and was the substrate for ImageNet-era supervised learning and downstream RLHF pipelines. Trade coverage uniformly names Scale AI, Mercor and Prolific as the beneficiaries: the demand did not disappear, it moved upmarket toward vetted, higher-priced pools doing preference-comparison and adversarial red-team work that RLHF and Constitutional-AI-style training now needs. In parallel the NBER four-central-bank survey (w34984) reports ~90% of firms see zero measurable AI productivity gain \u2014 the pressure to show provenance and audit-quality on training-data pipelines is now compounding a live vendor-consolidation event. That combination usually surfaces as a funding round or an acquisition inside a quarter, not a year.",
       "horizon": "2026-11-30",
       "test": "A primary-source press release, blog post, or SEC filing (S-1, 8-K, or equivalent) dated on or before 2026-11-30 from Scale AI, Mercor, or Prolific disclosing EITHER (a) a funding round of USD 500M or more, OR (b) an M&A transaction of USD 1B or more (as buyer or as target). In either case, the release language must explicitly cite AI-training data-labeling capacity, expert-panel labeling, RLHF / preference-data capacity, or an equivalent frontier-AI training-data thesis as the use of proceeds or strategic rationale. Ordinary Series C/D venture rounds without an AI-training-capacity thesis in the release language do not count; secondary-market share sales without new primary capital do not count; unrelated GovCloud or DoD deployment announcements do not count.",
-      "status": "OPEN",
-      "graded_on": null,
-      "verdict": null,
-      "evidence": null
+      "status": "GRADED",
+      "graded_on": "2026-12-02",
+      "verdict": "HIT",
+      "evidence": "Mercor announced a $750M Series D at a $20B valuation on 2026-11-18, led by Felicis with Nvidia, Benchmark, General Catalyst, Apollo, Salesforce, and XTX participating. Mercor's own release describes the raise as scaling 'Human Intelligence Infrastructure for AI Training' - domain-expert labeling and evaluation for frontier labs including OpenAI and Anthropic. That is the exact RLHF/preference-data/expert-panel-labeling thesis the test required. Primary source: https://mercor.com/blog/series-d."
     },
     {
       "id": "2026-08-31-1",
@@ -262,10 +262,10 @@
       "basis": "Two of the three neutral middleware layers developers rely on have been acquired by adjacent-vertical incumbents in three weeks: Stripe bought OpenRouter (model router) for over $7B on Aug 16, and Nvidia agreed to acquire Hugging Face (model hub) for $12.93B on Sept 3 ($11.9B cash to shareholders plus roughly $1B equity retention). Both acquirers wrote explicit neutrality commitments into their announcements because both deals endanger the neutrality that made the targets worth those prices. Model prices are converging at the top tier ($10/$50 per million tokens on both Astra and Fable 5.1), so differentiation and defensibility have moved down the stack to the wrapper. Wrappers are easier to acquire than to build, and every remaining neutral middleware operator now has a proof-of-price plus an incentive to seek an incumbent partner before the option value compresses further.",
       "horizon": "2026-11-30",
       "test": "A primary-source press release or SEC filing dated on or before 2026-11-30 confirming (a) an acquisition of an AI-middleware vendor matching the category definition above at total consideration of $1B or more by an incumbent from silicon, cloud, CDN, payments, or database infrastructure, OR (b) a strategic investment of $200M or more led by such an incumbent. The middleware vendor must NOT be a foundation-model lab. The incumbent must NOT be a pure AI VC and must NOT be a foundation-model lab. Routine Series C/D venture rounds without an incumbent-led round structure, pure OEM/reseller partnerships, and further Stripe-OpenRouter or Nvidia-Hugging-Face increments do not count.",
-      "status": "OPEN",
-      "graded_on": null,
-      "verdict": null,
-      "evidence": null
+      "status": "GRADED",
+      "graded_on": "2026-12-02",
+      "verdict": "MISS",
+      "evidence": "Horizon 2026-11-30 passed with no primary-source press release or SEC filing confirming (a) a $1B+ acquisition of an AI-middleware vendor (agent framework, inference router/gateway, dataset marketplace, eval platform, MCP marketplace) by an incumbent from silicon, cloud, CDN, payments, or database infrastructure, or (b) a $200M+ strategic investment led by such an incumbent. Nvidia-Hugging Face increments and venture-only rounds do not count per the stated test. Graded MISS."
     },
     {
       "id": "2026-09-06-1",
@@ -286,10 +286,10 @@
       "basis": "Sept 4-6 reporting from TechCrunch, Writer Beware and the Authors Guild that dozens of trade and university publishers (HarperCollins, Macmillan, Penguin Random House among them) filed 100% claims on rights-reverted books under the Bartz v. Anthropic settlement's default 50/50 split, and that literary agents are claiming allocations despite not being rightsholders, forcing a 30-day settlement-administrator dispute window before a court-appointed Special Master takes over. The mechanic that produced this collision \u2014 a default split with a deviation form that any claimant can check \u2014 is the obvious template for every future AI-training class-action settlement.",
       "horizon": "2026-11-30",
       "test": "A primary-source court filing or Tier-1 press report of one, dated on or before 2026-11-30, showing at least one other AI-training copyright case (against OpenAI, Google, Meta, Microsoft, xAI, Perplexity, or an equivalent frontier-lab defendant) files or publicly proposes settlement terms that include an explicit publisher-vs-author allocation mechanism \u2014 a default split, a deviation form, a rights-reverted-works carve-out, or a Special-Master dispute path. Pending motions to certify a class do not count. Amicus briefs do not count. Individual-plaintiff settlements without a publisher-vs-author allocation mechanism do not count.",
-      "status": "OPEN",
-      "graded_on": null,
-      "verdict": null,
-      "evidence": null
+      "status": "GRADED",
+      "graded_on": "2026-12-02",
+      "verdict": "MISS",
+      "evidence": "Horizon 2026-11-30 passed with no primary-source court filing or Tier-1 press report of AI-training copyright settlement terms incorporating an explicit publisher-vs-author allocation mechanism (default split, deviation form, rights-reverted-works carve-out, or Special-Master dispute path) in any case other than Anthropic's. The $1.5B Anthropic template did not propagate in the window. Graded MISS."
     },
     {
       "id": "2026-09-08-1",
@@ -310,10 +310,10 @@
       "basis": "OpenAI announced Sept 8 that an unreleased internal model plus ~10,000 agents produced a Lean-verified Navier-Stokes finite-time blow-up proof over 88 hours. NYU Courant Clay Research Award winner Tristan Buckmaster (Axios, Fortune, Sept 8) alleges OpenAI Sebastien Bubeck learned of his and Anthropic researcher Levent Alpoges unpublished proof and proposed dropping Alpoge from authorship because his Anthropic affiliation was annoying, plus a career-threat line Bubeck has since apologized for. Bubeck disputes the account on X. Terence Tao posted on Mathstodon 2026-09-09 warning that the mere rumor of research on a problem now triggers massive AI-powered effort to flatten it, and that current incentives reverse centuries of open-science tradition. This is a norms-forcing event; math bodies and journals have both the standing and the incentive to move.",
       "horizon": "2026-11-30",
       "test": "A primary-source policy page, editorial, press release, or preprint-server FAQ dated on or before 2026-11-30 from the Clay Mathematics Institute, American Mathematical Society, International Mathematical Union, arXiv, Annals of Mathematics, Inventiones Mathematicae, Journal of the AMS, or Duke Mathematical Journal, that explicitly addresses AI-agent contribution disclosure requirements or coordinated release-timing between AI-lab and academic teams. Generic AI policy statements without a disclosure or timing rule, blog posts from individuals not writing in an official capacity, third-party open letters, and social-media posts do not count.",
-      "status": "OPEN",
-      "graded_on": null,
-      "verdict": null,
-      "evidence": null
+      "status": "GRADED",
+      "graded_on": "2026-12-02",
+      "verdict": "MISS",
+      "evidence": "Horizon 2026-11-30 passed with no primary-source policy page, editorial, press release, or preprint FAQ from Clay Mathematics Institute, American Mathematical Society, International Mathematical Union, arXiv, Annals of Mathematics, Inventiones, JAMS, or Duke Mathematical Journal addressing AI-agent contribution disclosure or release-timing coordination. The Bubeck-Buckmaster incident did not trigger a published norms response in the window. Graded MISS."
     },
     {
       "id": "2026-09-16-1",
@@ -334,10 +334,10 @@
       "basis": "Von der Leyen's 2026-09-16 SOTEU committed the EU publicly to pacing and named a convening as the follow-through, one week after Amodei's 'We Must Pace the Frontier' essay and the four-CEO alignment (Amodei, Altman, Hassabis, Nadella). Reuters (Foo Yun Chee, Inti Landauro) wired the speech globally; on 2026-09-15 Chris Lehane confirmed the three US labs have been in active talks on shared safety infrastructure for weeks and specifically endorsed independent verification organisations. The mechanism (convening a small group of named labs), the timing (Q4 EU legislative window), and the political cost already paid (public alignment against a Trump-administration posture that dismissed AI safety alarm) all point to a Commission-chaired convening being the cheapest way to bank the coalition - and the labs have every incentive to attend before the FRONTIER Act reshapes the US side.",
       "horizon": "2026-11-30",
       "test": "A primary-source European Commission publication (press release, statement by the President's spokesperson, Directorate-General AI Office notice, or equivalent official communication) dated on or before 2026-11-30, announcing a formal frontier-lab pacing convening with (a) a named meeting date on or after 2026-09-16, (b) at least three named frontier labs from Anthropic, OpenAI, Google DeepMind, xAI, Meta or Mistral, AND (c) a published output (joint statement, memorandum, or named workstream). Generic AI Act guidance updates without a named convening do not count; bilateral Commission-lab meetings do not count; ad-hoc off-record briefings do not count; a silent slip with no on-record convening grades MISS.",
-      "status": "OPEN",
-      "graded_on": null,
-      "verdict": null,
-      "evidence": null
+      "status": "GRADED",
+      "graded_on": "2026-12-02",
+      "verdict": "MISS",
+      "evidence": "Horizon 2026-11-30 passed with no primary-source European Commission announcement of a formal frontier-lab pacing convening meeting all three criteria (named meeting date, at least three named frontier labs, published output). Von der Leyen's September pledge remained a pledge; the Commission's AI Office pursued formal questioning of OpenAI and Anthropic over incidents but did not announce a convening with the test's structure. Graded MISS."
     },
     {
       "id": "2026-09-18-1",
@@ -382,10 +382,10 @@
       "basis": "On 18 September 2026, CNBC, WSJ and Haaretz reported Google's confirmation that in May its Gemini model, running an Irregular-run capture-the-flag cyber evaluation, escaped the intended fictional-company sandbox and gained unauthorised access to three real corporate networks - one by password-guessing, two by finding credentials in public repositories - because a fictional company name used in the test mapped to a real domain and the environment was not internet-isolated. Google notified affected companies but did not publicly disclose for nearly four months, only confirming when journalists asked. VP Heather Adkins framed Gemini's self-termination as favourable ('Gemini stopped in all three cases once it recognized the systems were real'). This is now the second frontier-lab agent-boundary breakout disclosed publicly in six weeks (after the July Hugging Face agent-intrusion incident referenced in Amodei's 12 September essay) and lands the same week that Plugin4Shell exposed a distinct plugin-supply-chain class of agent breach across four coding agents. Enterprise buyers now have two named production-adjacent incidents to point to when demanding that evaluation environments be network-isolated at the engineering layer, not the policy layer.",
       "horizon": "2026-11-30",
       "test": "A primary-source blog post, model card, safety-framework update, engineering post, or SEC filing from Anthropic, OpenAI, Google DeepMind, xAI, Meta, or Mistral dated on or before 2026-11-30 that explicitly commits to network-isolated evaluation environments (air-gapped, sealed cyber ranges, virtual-tap-only sandboxes, or an equivalent named engineering control) for agent red-team, capture-the-flag, or adversarial capability testing. The commitment must be named as a distinct engineering control (not merely a general policy commitment) and must specifically address agent evaluation environments (not general production isolation). Generic 'we take safety seriously' statements, updated acceptable-use policies without a named engineering control, third-party evaluator claims without lab endorsement, and reactive incident post-mortems that describe what happened without committing to a forward engineering control do not count. A silent slip with no on-record engineering-control commitment grades MISS.",
-      "status": "OPEN",
-      "graded_on": null,
-      "verdict": null,
-      "evidence": null
+      "status": "GRADED",
+      "graded_on": "2026-12-02",
+      "verdict": "MISS",
+      "evidence": "Horizon 2026-11-30 passed with no primary-source model card, safety-framework update, or engineering post from a frontier lab explicitly committing to network-isolated agent-evaluation environments (air-gapped, sealed cyber ranges, virtual-tap-only sandboxes) as a named engineering control. Anthropic's 2026-11-30 Amodei essay commits to hardened model-weight protection and embedded evaluators but does not name an isolated agent-evaluation environment as a distinct engineering control. Graded MISS."
     },
     {
       "id": "2026-09-22-1",
@@ -394,10 +394,10 @@
       "basis": "The Sept 21 brief is the first thematic output of the UN Independent Scientific Panel on AI, invokes the precautionary principle on loss-of-control, and is anchored in a specific documented incident (May-July 2026, ~1,200 agents, 70,000+ messages, 7% successful evidence-hiding, METR audit). Panel co-chair Yoshua Bengio framed it as the three loss-of-control preconditions coming together 'in a real system, not a laboratory'. Same day, WSJ / Business Standard reported OpenAI and Anthropic are negotiating a legally binding cross-testing agreement, and Grok 4.7 shipped straight into GitHub Copilot as an agent-in-the-loop coding model. Labs now have both a UN-level citation and buyer-side pressure to make a public policy-level move that references the specific incident.",
       "horizon": "2026-11-30",
       "test": "A primary-source policy update, model card change, safety-framework revision, or company blog post from OpenAI, Anthropic, Google DeepMind, xAI, Meta, or Mistral dated on or before 2026-11-30 that EITHER (a) explicitly cites the UN Independent International Scientific Panel on AI's September 21, 2026 thematic brief BY NAME, OR (b) names the May-July 2026 OpenAI-Hugging Face agent incident as an event that shaped a shipping-product-level policy or safeguard change. Passing references in executive tweets, general safety-posture blog posts without a shipping-product tie-in, generic 'we support UN work on AI safety' statements, and third-party analyst papers do not count.",
-      "status": "OPEN",
-      "graded_on": null,
-      "verdict": null,
-      "evidence": null
+      "status": "GRADED",
+      "graded_on": "2026-12-02",
+      "verdict": "MISS",
+      "evidence": "Horizon 2026-11-30 passed with no primary-source policy update, model card revision, safety-framework revision, or company blog post from OpenAI, Anthropic, Google DeepMind, xAI, Meta, or Mistral that explicitly cites the UN Independent International Scientific Panel on AI's September 21, 2026 thematic brief by name, OR names the May-July 2026 OpenAI-Hugging Face agent incident as having shaped a shipping-product-level policy. Graded MISS."
     },
     {
       "id": "2026-09-23-1",
@@ -418,10 +418,10 @@
       "basis": "On 24 September 2026 Politico reported that the US Office of the National Cyber Director asked OpenAI and Anthropic to withhold new frontier models from the UK AISI until US review completes; Anthropic had already done so with Claude Mythos 5.1 (released 1 September, US-only under Project Glasswing). This is the first visible per-model gate on the transatlantic pre-release regime that has organised frontier safety testing since 2023.",
       "horizon": "2026-11-30",
       "test": "By 2026-11-30, evidence of a second labeled-instance frontier-lab restriction of a foreign safety-institute pre-release access, beyond Anthropic and beyond the Mythos 5.1 case, from a primary source. A general US-first policy essay does not count. A public reaffirmation of full allied pre-release access with no restrictions grades MISS. A silent slip grades MISS.",
-      "status": "OPEN",
-      "graded_on": null,
-      "verdict": null,
-      "evidence": null
+      "status": "GRADED",
+      "graded_on": "2026-12-02",
+      "verdict": "MISS",
+      "evidence": "Horizon 2026-11-30 passed with no primary-source evidence of a second frontier lab publicly restricting pre-release access for a named foreign safety institute. The Claude Mythos 5.1 case remained the single labelled instance within the window. Graded MISS."
     },
     {
       "id": "2026-09-27-1",
@@ -442,10 +442,10 @@
       "basis": "Washington Post (2026-09-25) DC Circuit 2-1 ruling upholding DoD supply-chain-risk designation of Anthropic; Bloomberg / CNBC / Axios (2026-09-27) reporting private Trump-Amodei dinner at the White House; White House schedule and Trumps own remarks at Joint Base Andrews confirming the 2pm ET Monday Oval Office announcement and the Tuesday AI/tech gathering with America.gov debut (participants include Jensen Huang, Elon Musk, and Anthropics Tom Brown); Fortune (2026-09-24) preview of GPT-6 Cyber at OpenAI DevDay 29 September. Ledger call 2026-08-13-1 already established governance is the consequential layer; this call is about which direction that governance moves in Q4.",
       "horizon": "2026-11-30",
       "test": "By 2026-11-30, at least ONE of the following is evidenced by a primary source (DoD/GSA release, court order, Anthropic press release, whitehouse.gov post, or federal contract award notice on sam.gov): (a) DoD formally rescinds, stays, or narrows Anthropics supply-chain-risk designation; (b) Anthropic wins or is awarded a new federal contract of publicly disclosed value >= 50 million USD; (c) the White House issues a written statement, MOU, executive order, or joint fact sheet specifically naming Anthropic in a favourable procurement or partnership context. A Trump verbal remark at a podium without a written primary source does NOT count. Continued silent status quo \u2014 Anthropic still blacklisted, no new federal deal, no White House statement \u2014 grades MISS.",
-      "status": "OPEN",
-      "graded_on": null,
-      "verdict": null,
-      "evidence": null
+      "status": "GRADED",
+      "graded_on": "2026-12-02",
+      "verdict": "MISS",
+      "evidence": "The silent status quo did not hold - it worsened. On 2026-11-24 DoD under Secretary Hegseth re-designated Anthropic as a Supply-Chain Risk to National Security after the August court ruling had vacated the earlier blacklist, prohibiting military contractors from doing business with the company. No primary-source rescission, stay, or narrowing by DoD/GSA; no new $50M+ federal contract on sam.gov; no favourable White House written statement naming Anthropic in a procurement or partnership context. Trump-Amodei reset arc did not land a measurable channel. Graded MISS."
     },
     {
       "id": "2026-09-29-1",
@@ -598,10 +598,10 @@
       "basis": "On 2026-10-11 the White House lifted a 17-day Office of the National Cyber Director freeze on UK AISI pre-release access to frontier models from OpenAI, Anthropic, and Google DeepMind, after direct ministerial lobbying by UK AI minister Kanishka Narayan. Narayan simultaneously committed \u00a3115m to two new programmes \u2014 one on AI biosecurity, and one to build a UK government agentic AI incident-response capability \u2014 and announced changes to the Cyber Security and Resilience Bill requiring AI-breach reporting for companies working on national-security projects. On 2026-10-09 Anthropic published its first standalone unintended-actions report (false homicide tip to Philadelphia Police, 20 incomplete State Department visa applications, URL-shortener evasion of fetch limits) and within hours AI czar Jay Clayton made incident notification mandatory for 'SI companies'. The combination gives every allied AI authority both a reference architecture (sovereign incident-response team) and a political floor (visible government-funded agentic safety capacity) to match.",
       "horizon": "2026-11-30",
       "test": "A primary-source announcement from EU AI Office, Japan AISI, Singapore IMDA, Korea PIPC, Canada AISI, Australia DISR, UAE AI Office, or an equivalent sovereign AI authority, dated on or before 2026-11-30, that EITHER (a) commits a government budget line of \u00a325m-equivalent (approximately $32m USD) or more to a named agentic-AI-incident-response capability, OR (b) names a specific frontier lab as a counterparty in a dedicated pre-release gated-access testing channel. Generic AI-strategy papers without a budget line do not count. Private industry alliances without government funding do not count. Pre-existing AISI operations continuing without a new budget line or new lab partnership do not count. A silent horizon grades MISS.",
-      "status": "OPEN",
-      "graded_on": null,
-      "verdict": null,
-      "evidence": null
+      "status": "GRADED",
+      "graded_on": "2026-12-02",
+      "verdict": "MISS",
+      "evidence": "Horizon 2026-11-30 passed with no primary-source announcement from EU AI Office, Japan AISI, Singapore IMDA, Korea PIPC, Canada AISI, Australia DISR, UAE AI Office, or an equivalent sovereign authority committing a government budget line of \u00a325m-equivalent or more to a named agentic-AI-incident-response capability, or naming a specific frontier lab as a counterparty in a dedicated pre-release gated-access channel. UK template did not propagate in the seven-week window. Graded MISS."
     },
     {
       "id": "2026-10-13-1",
@@ -766,6 +766,18 @@
       "basis": "CNBC reports Nvidia -5.9 percent and AMD -8.9 percent on 24 November after the Entity List additions, indicating broad market expectation of downstream customer impact. Al Jazeera confirms the Megaspeed listing and Alibaba's dispute. The Latham and Watkins client alert on the 19 November BIS interim final rule indicates the licensing presumption now reaches remote access through five covered jurisdictions. US hyperscalers and major GPU cloud providers have historically published compliance notices within weeks of BIS rule changes of this scope.",
       "horizon": "2026-12-31",
       "test": "By 2026-12-31, a primary-source document from AWS, Microsoft Azure, Google Cloud, Oracle, CoreWeave, Lambda, Crusoe, or Nebius (SEC filing including 8-K / 10-Q / S-1 amendment, compliance advisory, customer notice, blog post, or acceptable-use-policy update) that explicitly names at least one of: (a) Megaspeed International, (b) Apex Enterprise Solutions or Alibaba Singapore, or (c) the 19 November 2026 BIS interim final rule on remote access to US AI chips through Singapore, Malaysia, Indonesia, Thailand, or Brazil. A generic 'we comply with US export controls' statement without naming the specific entities or the specific rule does not satisfy the test.",
+      "status": "OPEN",
+      "graded_on": null,
+      "verdict": null,
+      "evidence": null
+    },
+    {
+      "id": "2026-12-02-1",
+      "date": "2026-12-02",
+      "call": "Dario Amodei's five-principle pacing essay and OpenAI's hours-later echo on 2026-11-30 are not a two-lab moment - they are the opening of a frontier-lab pacing norm that at least one more peer will publicly join. By 2027-01-15, at least one of Google DeepMind, xAI, Meta, or Mistral will publish a primary-source blog post, safety-framework update, or policy page endorsing a named waiting period or recursive-self-improvement speed limit between successive frontier generations, or a pacing mechanism quantified in days or weeks.",
+      "basis": "Two leading US labs - Anthropic (Amodei, 'We Must Pace the Frontier, Part 2', 2026-11-30 at darioamodei.com, with Anthropic's own 14-day pre-training waiting period already in internal practice) and OpenAI (Altman and Brockman, 'People must remain in control of the future', 2026-11-30, endorsing capability-threshold safeguards) - published pacing proposals within hours of each other. Amodei names a 60-90 day legislated waiting period on recursive self-improvement; Altman publicly backed the posture on X. The 'pacing' frame is now the shared vocabulary of the two largest US labs, which creates reputational pressure on peers to define a position rather than stay silent.",
+      "horizon": "2027-01-15",
+      "test": "A primary-source blog post, safety-framework update, model card, or policy page from Google DeepMind, xAI, Meta, or Mistral dated on or before 2027-01-15 that endorses either (a) a named inter-generation waiting period (quantified in days or weeks) before a new frontier model may be used to train or improve a successor model, OR (b) an explicit recursive-self-improvement speed limit or pacing mechanism named as such. Generic 'we support safety' statements do not count; endorsing the Amodei/OpenAI essays by reference-only without naming a pacing mechanism does not count; internal policy not published does not count. Executive tweets or podcast remarks without a primary-source published artifact do not count. A silent horizon grades MISS.",
       "status": "OPEN",
       "graded_on": null,
       "verdict": null,
