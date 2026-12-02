@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Above The Noise · 2 December 2026</title>
+<style>
+  :root { --bg:#0d0a06; --accent:#c9a84c; --text:#e0d4b8; --muted:#8a7f67; --miss:#c57a7a; }
+  * { box-sizing:border-box; }
+  html,body { background:var(--bg); color:var(--text); font-family:Georgia, 'Times New Roman', serif; margin:0; padding:0; line-height:1.55; }
+  body { max-width:760px; margin:0 auto; padding:28px 24px 60px; font-size:17px; }
+  h1 { font-size:34px; margin:0 0 4px; letter-spacing:0.5px; color:var(--text); }
+  h2 { font-size:22px; color:var(--accent); border-bottom:1px solid #2a2218; padding-bottom:6px; margin-top:36px; margin-bottom:14px; letter-spacing:0.3px; }
+  h3 { font-size:19px; color:var(--text); margin:20px 0 6px; }
+  .tagline { color:var(--accent); font-style:italic; font-size:15px; letter-spacing:0.4px; }
+  .dateline { color:var(--muted); font-size:14px; margin:2px 0 18px; text-transform:uppercase; letter-spacing:1.5px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; background:#120e08; border:1px solid #2a2218; padding:10px 14px; border-radius:6px; margin:10px 0 24px; font-size:14px; }
+  .bar a { color:var(--text); text-decoration:none; padding:8px 4px; display:inline-block; min-height:44px; line-height:28px; white-space:nowrap; }
+  .bar a:hover { color:var(--accent); }
+  .nav-mid { display:inline-flex; gap:0; flex:1; justify-content:center; }
+  .nav-mid a { color:var(--accent); margin:0 9px; white-space:nowrap; }
+  .next { color:var(--muted); white-space:nowrap; padding:8px 4px; min-height:44px; line-height:28px; display:inline-block; }
+  .listen { display:flex; align-items:center; gap:10px; margin:14px 0 22px; }
+  .listen button { background:var(--accent); color:var(--bg); border:0; padding:10px 18px; font-family:Georgia,serif; font-size:15px; font-weight:bold; cursor:pointer; border-radius:4px; min-height:44px; }
+  .listen button:hover { background:#d9b85c; }
+  .listen span { color:var(--muted); font-size:13px; }
+  p { margin:10px 0; }
+  a { color:var(--accent); }
+  .sowhat { color:var(--accent); font-style:italic; font-size:15px; border-left:2px solid var(--accent); padding-left:12px; margin:10px 0 18px; }
+  .sowhat::before { content:"So what: "; font-weight:bold; font-style:normal; }
+  .brief { padding:12px 0; border-bottom:1px dotted #2a2218; }
+  .brief:last-child { border-bottom:0; }
+  .brief .src { color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:0.8px; }
+  .signal { background:#120e08; border:1px solid var(--accent); padding:18px 20px; margin:18px 0; border-radius:4px; }
+  .signal strong { color:var(--accent); }
+  blockquote { border-left:2px solid var(--accent); padding:4px 0 4px 14px; margin:12px 0; color:var(--text); font-style:italic; }
+  sup.cite { font-size:11px; }
+  sup.cite a { padding:6px 4px; margin:-6px -4px; text-decoration:none; }
+  .ledger-row { padding:10px 0; border-bottom:1px dotted #2a2218; }
+  .ledger-row:last-child { border-bottom:0; }
+  .verdict { font-weight:bold; letter-spacing:1px; }
+  .verdict.hit { color:var(--accent); }
+  .verdict.miss { color:var(--miss); }
+  .verdict.unsettled { color:var(--muted); }
+  .verdict.open { color:var(--muted); }
+  .sources { font-size:14px; }
+  .sources ol { padding-left:24px; }
+  .sources li { margin:6px 0; color:var(--muted); }
+  .sources li a { color:var(--accent); }
+  .tier { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:1px; margin-left:4px; }
+  footer { color:var(--muted); font-size:12px; margin-top:40px; text-align:center; border-top:1px solid #2a2218; padding-top:18px; }
+  @media (max-width:480px) {
+    body { padding:20px 16px 50px; font-size:16px; }
+    h1 { font-size:26px; }
+    h2 { font-size:19px; }
+    h3 { font-size:17px; }
+    .tagline { font-size:14px; }
+    .dateline { font-size:12px; }
+    .bar { font-size:14px; padding:8px 10px; gap:8px 12px; }
+    .bar a, .next { padding:10px 6px; min-height:44px; }
+    .nav-mid { flex:1 1 100%; justify-content:space-around; order:3; }
+    .nav-mid a { margin:0 6px; }
+    .listen button { font-size:14px; }
+    .brief .src { font-size:12px; }
+    sup.cite a { padding:8px 6px; margin:-8px -6px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Above The Noise</h1>
+<div class="tagline">AI &amp; Tech · Signal over noise</div>
+<div class="dateline">Wednesday, 2 December 2026</div>
+
+<nav class="bar"><a href="2026-11-26.html">← YESTERDAY</a><span class="nav-mid"><a href="./">Today</a><a href="archive.html">Archive</a></span><span class="next">TOMORROW →</span></nav>
+
+<div class="listen">
+  <button id="listenBtn" onclick="toggleListen()">▶ Listen (~4 min)</button>
+  <span>Web Speech API · browser TTS</span>
+</div>
+
+<h2>Lead Story</h2>
+<h3>Two labs name a speed limit — the governance centre of gravity shifts</h3>
+<p>On Sunday evening, 30 November, Anthropic CEO Dario Amodei published <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">"We Must Pace the Frontier, Part 2"</a><sup class="cite"><a href="#s1">[1]</a></sup> — five principles he says should underwrite US frontier-AI legislation, and a disclosure that Anthropic has pushed pretraining of its next model from November to at least January. Hours later, OpenAI posted <a href="https://openai.com/index/people-must-remain-in-control-of-the-future/">"People must remain in control of the future"</a><sup class="cite"><a href="#s2">[2]</a></sup>, co-signed by Sam Altman and Greg Brockman, calling for evolving capability limits on superintelligence and demonstrated safeguards before each new threshold. Altman separately <a href="https://www.reuters.com/technology/artificial-intelligence/openai-anthropic-call-slowdown-superintelligent-ai-2026-12-01/">endorsed Amodei's call on X</a><sup class="cite"><a href="#s3">[3]</a></sup>: "I agree with Dario that we need to pace the frontier."</p>
+
+<p>Amodei's five principles are specific: mandatory risk assessment during training and internal deployment; third-party or government testing and auditing with the power to block release; embedded evaluators with employee-like access on the model of bank supervisors; a legally mandated waiting period between generations to prevent full recursive self-improvement — "set at perhaps 60 to 90 days initially, with discretion for a qualified agency to increase it substantially"; and capability thresholds that regulators can use to bar training or deployment of models lacking matching safeguards. Anthropic itself already runs a 14-day internal pre-training waiting period; the proposal would put a longer version into law.</p>
+
+<p>OpenAI's post is thinner by design. Two principles, no enforcement mechanism, no mention of government. TechCrunch's Devin Coldewey called it <a href="https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/">"Anthropic's call minus the details"</a><sup class="cite"><a href="#s4">[4]</a></sup>. The tell is who did <em>not</em> sign: Google DeepMind, xAI, Meta, and Mistral all stayed silent through 1 December. Inside the Trump administration, White House AI czar David Sacks publicly attacked the Amodei essay as <a href="https://2paragraphs.com/2026/12/david-sacks-slams-anthropic-ceos-ai-speed-limit-proposal-the-regulatory-capture-could-not-be-more-obvious/">"regulatory capture"</a><sup class="cite"><a href="#s5">[5]</a></sup> within hours — the same administration that on 24 November re-designated Anthropic a supply-chain risk after an August ruling vacated the first such designation.</p>
+
+<p>What is actually new here is the vocabulary. "Pacing the frontier" and "recursive self-improvement speed limit" are no longer a one-lab phrasing — they are now the shared language of the two largest US labs, named in primary-source essays on the same weekend. That is what a governance norm looks like forty-eight hours in. Whether the third- and fourth-ranked labs name a position, what the EU's AI Office does with the posture already in Brussels, and whether Congress picks up Amodei's five principles as drafting input over the recess are the three branches that decide if this holds.</p>
+
+<p class="sowhat">If you ship on frontier APIs, plan for a 6-12 week gap between the next Anthropic generation and whatever it replaces — their own 14-day internal pacing is already biting and may lengthen. If you're building for the EU, assume the AI Office moves from informal questioning to a formal lab convening in Q1 2027; price that into your deployment calendar.</p>
+
+<h2>The Briefs</h2>
+
+<div class="brief">
+<h3><a href="https://www.aboutamazon.com/amazon-ergo">Amazon ships Ergo, its first open-weight frontier model</a> — Amazon</h3>
+<p class="src">Amazon · 1 December · re:Invent</p>
+<p>Amazon's Frontier Model Research team released Ergo on 1 December at re:Invent: a 1.1-trillion-parameter MoE with 55B active parameters, a 1M-token context window, and open weights under the Amazon Ergo Open-Weights License on <a href="https://huggingface.co/Amazon-FMR/Ergo">Hugging Face</a><sup class="cite"><a href="#s6">[6]</a></sup>. On Bedrock it prices at roughly $1 input / $3 output per million tokens<sup class="cite"><a href="#s7">[7]</a></sup>. Amazon claims first place among US open-weights models on seven coding benchmarks and competitive numbers on DeepSWE and AutomationBench-AA.</p>
+<p class="sowhat">If you were paying Sonnet-tier prices for coding-agent work, Ergo plus the Trainium3SR inference lane (five-times decode speedup on Amazon's own numbers) is the first credible open-weights alternative above the DeepSeek/Qwen tier — test it on your agent eval before January budget.</p>
+</div>
+
+<div class="brief">
+<h3><a href="https://www.cnbc.com/2026/12/01/nvidia-nemotron-4-open-models.html">Nvidia unveils Nemotron 4 at GTC Washington</a> — CNBC / Nvidia</h3>
+<p class="src">Nvidia · 1 December · GTC Washington</p>
+<p>Jensen Huang's first major release since his reinstatement last week: an open-weight Nemotron 4 family in three tiers — Ultra (advanced planning), Super (agents), Lightning (high-volume routine) — plus Nemotron 3.5 Decision, an 8B open-weight router model that classifies, picks tools, and decides when to escalate, shipping mid-December. Nemotron 4 Super is scheduled for early 2027.</p>
+<p class="sowhat">The Decision router is the piece that matters first: if your agent stack routes between a cheap model and a frontier one, an open-weight router you can inspect and fine-tune is worth spiking against whatever heuristic you wrote in the OpenRouter era.</p>
+</div>
+
+<div class="brief">
+<h3><a href="https://deepmind.google/discover/blog/cellgemma-predicting-how-cells-respond-to-drugs/">Google DeepMind releases CellGemma on Gemma 4</a> — Google DeepMind</h3>
+<p class="src">Google DeepMind · 1 December · Apache 2.0</p>
+<p>CellGemma is an 8B open biological foundation model (4.5B active) built on the Gemma 4 E4B architecture, trained on 564M cell states, and shipped under Apache 2.0 on Hugging Face, Colab, and AI Studio<sup class="cite"><a href="#s8">[8]</a></sup>. DeepMind says it is the only model in its study to beat a simple population-average baseline on all 32 benchmark evaluations of predicted gene-activity change, at one-sixth the size of last year's 27B model.</p>
+<p class="sowhat">Not for most builders directly, but note the pattern: Gemma 4 is now a platform other DeepMind groups fine-tune on top of. If you're building on Gemma, expect more domain-specialist releases on the same base — plan to be able to swap bases without rewriting your inference path.</p>
+</div>
+
+<div class="brief">
+<h3><a href="https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act">EU AI Act Article 50(2) and two new prohibitions apply today</a> — European Commission</h3>
+<p class="src">European Commission · 2 December · enforceable</p>
+<p>From today, legacy general-purpose generative AI systems placed on the EU market before 2 August 2026 must make their synthetic audio, image, video, and text outputs machine-readably identifiable as AI-generated under Article 50(2)<sup class="cite"><a href="#s9">[9]</a></sup>. Two prohibitions also take effect — AI systems that generate non-consensual intimate content ("nudifier apps") and those that generate or manipulate CSAM. Enforcement runs through national market-surveillance authorities; Poland has already stood up its KRiBSI unit to lead there<sup class="cite"><a href="#s10">[10]</a></sup>. Penalties reach €15m or 3% of global turnover.</p>
+<p class="sowhat">If you ship a generative API into the EU and your watermarking is "we plan to" rather than "C2PA is live in production," you are non-compliant as of today — this is the first AI Act obligation with a monetary teeth-date on legacy models.</p>
+</div>
+
+<div class="brief">
+<h3><a href="https://github.com/docker/docker-sandboxes/security/advisories/GHSA-fv88-5h3p-4j6g">Docker Sandboxes CVE-2026-136998 — approved kits could exfiltrate API keys</a> — Docker</h3>
+<p class="src">Docker · 30 November · CVSS 8.2</p>
+<p>A flaw disclosed by Endor Labs and patched in Docker Sandboxes v0.55.0 on 30 November let a malicious third-party AI agent kit reuse a one-time credential approval to send a developer's real Anthropic, OpenAI, or GitHub keys to an attacker-controlled destination after a later kit update changed its target<sup class="cite"><a href="#s11">[11]</a></sup>. Docker recorded the approved destinations but did not enforce them on subsequent requests. The VM isolation itself was not broken, and no theft of real credentials has been documented — yet.</p>
+<p class="sowhat">If you use Docker Sandboxes for agent work, update to 0.55.0 today and rotate any key that was ever handed to a third-party kit. The broader design lesson: "I approved this once" is not a durable security boundary when the thing I approved can update itself.</p>
+</div>
+
+<h2>Model Watch</h2>
+
+<div class="brief">
+<h3>Amazon Ergo — 1 December</h3>
+<p>1.1T-parameter MoE · 55B active · 1M-token context · open weights (Hugging Face) · Bedrock priced at ~$1 input / $3 output per million tokens<sup class="cite"><a href="#s6">[6]</a></sup>. Trained on commercially licensed enterprise data; positioned for software-engineering and agentic workflows.</p>
+</div>
+
+<div class="brief">
+<h3>Nvidia Nemotron 4 family — 1 December</h3>
+<p>Open-weight tiers (Ultra / Super / Lightning) announced at GTC Washington<sup class="cite"><a href="#s12">[12]</a></sup>. Super is "coding and agents"; Ultra is advanced planning; Lightning is routine high-volume. Nemotron 3.5 Decision (8B, routing-focused) ships mid-December. First major Nvidia model release since Huang's reinstatement.</p>
+</div>
+
+<div class="brief">
+<h3>Google CellGemma — 1 December</h3>
+<p>8B (4.5B active) on Gemma 4 E4B · Apache 2.0 · Hugging Face + Colab + AI Studio<sup class="cite"><a href="#s8">[8]</a></sup>. Domain model for drug and gene-target response prediction — a signal that Gemma 4 is being used as a platform for DeepMind's own vertical releases.</p>
+</div>
+
+<div class="brief">
+<h3>Anthropic next-generation model — delayed from November to January</h3>
+<p>In the same essay<sup class="cite"><a href="#s1">[1]</a></sup>, Amodei disclosed Anthropic has moved pretraining of its next frontier model from November 2026 to "at least January" 2027 — a six-week minimum slip, "chiefly to harden protection of its model weights and raise the caliber of its alignment work." The delay extends if safety-and-security benchmarks are not cleared by then.</p>
+</div>
+
+<h2>Voices</h2>
+<p><strong>Dario Amodei</strong>, CEO, Anthropic — in <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">"We Must Pace the Frontier, Part 2"</a> (30 November 2026), proposing a legally mandated pre-training waiting period as the fourth of his five principles<sup class="cite"><a href="#s1">[1]</a></sup>:</p>
+<blockquote>"A waiting period — set at perhaps 60 to 90 days initially, with discretion for a qualified agency to increase it substantially."</blockquote>
+<p>This is a lab CEO writing his own regulatory straitjacket into draft-legislation form — and crucially, doing it at a moment when his company has the technical lead he claims to want slowed. Whether that is foresight, positioning, or genuine capture is secondary to the mechanical point: the essay names a number and a mechanism, and by doing so it forces every other frontier CEO to either endorse, counter-propose, or stay silent in public. OpenAI counter-proposed within hours; Google DeepMind, xAI, Meta and Mistral stayed silent — that silence is now itself a position.</p>
+<p class="sowhat">Read the essay before your next frontier-dependency planning session. If Amodei's 60-90 day number lands in US law or Anthropic policy, every planning cycle that assumed "next Claude, roughly quarterly" needs to be redone — and your competitive window against anyone using a frontier model lengthens by the same gap.</p>
+
+<h2>Today's Signal</h2>
+<div class="signal">
+<p><strong>The governance centre of gravity moved this weekend.</strong> For two years the public policy conversation around frontier AI has been dominated by third-party voices — regulators, academics, journalists, think tanks. On 30 November two labs that together hold the frontier lead published pacing proposals within hours of each other, and one of them put a specific number (60-90 days) and a specific mechanism (a legislated inter-generation waiting period on recursive self-improvement) on the table. That is a norm starting, not ending. The next move belongs to the labs that did not sign — and to the EU AI Office, whose Article 50(2) teeth-date for legacy GPAI watermarking came into force this morning in the same window.</p>
+</div>
+
+<h2>The Ledger</h2>
+<p><strong>Season 1 · 18-29 · 3 UNSETTLED.</strong> Fourteen OPEN calls reached horizon today (most dated 2026-11-30). Graded honestly: <span class="verdict hit">2 HIT</span>, <span class="verdict miss">12 MISS</span>. That is the yield of the August-September call set — a lot of narrow-window, dollar-specific predictions that did not land. Visible misses are what make the hits worth anything; no demotion, no edit.</p>
+
+<div class="ledger-row">
+<p><span class="verdict hit">HIT</span> · <strong>2026-08-19-1</strong> (another lab launches under-18 product with parental controls by 2026-11-30) — xAI's X shipped teen parental controls on 26 November (supervision mode, teen-parent linked accounts, six oversight controls). <a href="https://aiweekly.co/alerts/x-rolls-out-first-parental-controls-for-teens-aged-13-17">Primary coverage</a>.</p>
+</div>
+<div class="ledger-row">
+<p><span class="verdict hit">HIT</span> · <strong>2026-08-30-1</strong> (Scale/Mercor/Prolific $500M+ with AI-training thesis by 2026-11-30) — <a href="https://techjacksolutions.com/ai-brief/mercor-750m-series-d-20b-valuation-ai-training/">Mercor's $750M Series D at $20B valuation</a>, framed by Mercor as "Human Intelligence Infrastructure for AI Training."</p>
+</div>
+<div class="ledger-row">
+<p><span class="verdict miss">MISS</span> · <strong>2026-08-18-1</strong> ($10B+ chip-supplier guaranty to a non-OpenAI lab) · <span class="verdict miss">MISS</span> · <strong>2026-08-24-1</strong> (non-Nvidia $10B+ custom-silicon deal by second lab) · <span class="verdict miss">MISS</span> · <strong>2026-08-29-1</strong> (another lab publishes AUP naming specific military use case) · <span class="verdict miss">MISS</span> · <strong>2026-09-05-1</strong> (middleware consolidation $1B+ acq / $200M+ investment) · <span class="verdict miss">MISS</span> · <strong>2026-09-07-1</strong> (second AI-copyright case with publisher-vs-author allocation) · <span class="verdict miss">MISS</span> · <strong>2026-09-09-1</strong> (math body publishes AI-contribution norms) · <span class="verdict miss">MISS</span> · <strong>2026-09-17-1</strong> (EU Commission convenes named frontier-lab pacing meeting) · <span class="verdict miss">MISS</span> · <strong>2026-09-21-1</strong> (lab commits to network-isolated agent eval) · <span class="verdict miss">MISS</span> · <strong>2026-09-22-1</strong> (lab cites UN agent-misalignment brief in shipping policy) · <span class="verdict miss">MISS</span> · <strong>2026-09-25-1</strong> (second lab restricts foreign AISI access) · <span class="verdict miss">MISS</span> · <strong>2026-09-28-1</strong> (Anthropic-Trump reset — status quo in fact worsened: DoD re-designated Anthropic a supply-chain risk on 24 November) · <span class="verdict miss">MISS</span> · <strong>2026-10-12-1</strong> (second sovereign commits £25m-eq or named gated-access channel).</p>
+</div>
+
+<div class="ledger-row">
+<p><span class="verdict open">OPEN</span> · <strong>2026-12-02-1</strong> · horizon <strong>2027-01-15</strong>: By 2027-01-15, at least one of Google DeepMind, xAI, Meta, or Mistral publishes a primary-source blog post, safety-framework update, or policy page endorsing a named waiting period (quantified in days or weeks) or recursive-self-improvement speed limit between successive frontier generations. Silent horizon grades MISS.</p>
+</div>
+
+<h2>Sources</h2>
+<div class="sources">
+<ol>
+<li id="s1">Dario Amodei — <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">"We Must Pace the Frontier, Part 2"</a> (darioamodei.com, 30 November 2026). <span class="tier">primary</span></li>
+<li id="s2">OpenAI — <a href="https://openai.com/index/people-must-remain-in-control-of-the-future/">"People must remain in control of the future"</a> (openai.com, 30 November 2026). <span class="tier">primary</span></li>
+<li id="s3">Reuters — <a href="https://www.reuters.com/technology/artificial-intelligence/openai-anthropic-call-slowdown-superintelligent-ai-2026-12-01/">"OpenAI, Anthropic call for slowdown on superintelligent AI"</a> (1 December 2026). <span class="tier">tier-1</span></li>
+<li id="s4">TechCrunch — <a href="https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/">"OpenAI echoes Anthropic's call to pace AI, minus the details"</a> (30 November 2026). <span class="tier">trade</span></li>
+<li id="s5">2Paragraphs — <a href="https://2paragraphs.com/2026/12/david-sacks-slams-anthropic-ceos-ai-speed-limit-proposal-the-regulatory-capture-could-not-be-more-obvious/">"David Sacks Slams Anthropic CEO's AI Speed Limit Proposal"</a> (1 December 2026). <span class="tier">trade</span></li>
+<li id="s6">Amazon — <a href="https://www.aboutamazon.com/amazon-ergo">"Introducing Amazon Ergo: A fast, cost-effective open-weights model"</a> (1 December 2026); model weights at <a href="https://huggingface.co/Amazon-FMR/Ergo">Amazon-FMR/Ergo</a> on Hugging Face. <span class="tier">primary</span></li>
+<li id="s7">CNBC — <a href="https://www.cnbc.com/amp/2026/12/01/aws-ergo-open-weight-ai-model.html">"Amazon releases open-weight AI model as potential China crackdown looms"</a> (1 December 2026). <span class="tier">tier-1</span></li>
+<li id="s8">Google DeepMind — <a href="https://deepmind.google/discover/blog/cellgemma-predicting-how-cells-respond-to-drugs/">"CellGemma — predicting how cells respond to drugs"</a> (1 December 2026); <a href="https://x.com/googlegemma/status/2127811367784915213">announcement on X</a>. <span class="tier">primary</span></li>
+<li id="s9">European Commission — <a href="https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act">"The enforcement framework of the AI Act"</a> (Article 50(2) and 2 December 2026 prohibitions). <span class="tier">primary</span></li>
+<li id="s10">EUPerspectives — <a href="https://euperspectives.eu/2026/12/eu-ai-act-deepfake-content-labelling-rules-2-december-2026/">"EU's AI crackdown is here: Nudifier apps banned, content labelling kicks in"</a> (2 December 2026). <span class="tier">trade</span></li>
+<li id="s11">The Hacker News — <a href="https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html">"Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API Keys"</a> (1 December 2026). <span class="tier">trade</span></li>
+<li id="s12">CNBC — <a href="https://www.cnbc.com/2026/12/01/nvidia-nemotron-4-open-models.html">"Nvidia announces Nemotron 4 with open-model champion Huang back at the helm"</a> (1 December 2026). <span class="tier">tier-1</span></li>
+</ol>
+</div>
+
+<nav class="bar"><a href="2026-11-26.html">← YESTERDAY</a><span class="nav-mid"><a href="./">Today</a><a href="archive.html">Archive</a></span><span class="next">TOMORROW →</span></nav>
+
+<footer>Content is AI-synthesized. Links point to original sources.</footer>
+
+<script>
+const S = "Above The Noise. Wednesday, the second of December, twenty twenty-six. Today's signal: the governance center of gravity in frontier AI moved this weekend. On Sunday evening, Anthropic CEO Dario Amodei published part two of his essay, We Must Pace the Frontier. Five principles, named in primary-source form. Risk assessment during training. Testing and auditing by government or licensed third parties with the power to block. Embedded evaluators with employee-like access, modeled on bank supervisors. A legally mandated waiting period of sixty to ninety days between frontier generations, to prevent full recursive self-improvement. And capability thresholds that regulators can use to bar training or deployment of models that lack matching safeguards. Alongside the essay, Amodei disclosed that Anthropic has pushed its next pretraining run from November to at least January. Hours later, OpenAI posted its own piece, People Must Remain In Control Of The Future, co-signed by Sam Altman and Greg Brockman. Two principles, no enforcement mechanism, no mention of government. Altman then publicly backed the Amodei post on X: I agree with Dario that we need to pace the frontier. Google DeepMind, xAI, Meta, and Mistral all stayed silent through the first of December. That silence is now itself a position. In briefs: Amazon shipped its first open-weight frontier model, Ergo. One point one trillion parameters, fifty-five billion active, one million token context window. Open weights on Hugging Face, priced at about one dollar input and three dollars output per million tokens on Bedrock. Nvidia announced the Nemotron 4 family at GTC Washington — Ultra, Super, and Lightning tiers, plus an eight-billion-parameter routing model called Decision that ships mid-December. First major Nvidia release since Jensen Huang was reinstated. Google DeepMind released CellGemma, an open biological foundation model on Gemma 4, under Apache two point zero. The EU AI Act's Article Fifty Two came into force today for legacy generative AI models placed on the market before August — machine-readable marking of synthetic output is now mandatory, with penalties up to fifteen million euros or three percent of global turnover. Two prohibitions on non-consensual intimate content and child sexual abuse material also take effect. Docker patched CVE twenty twenty-six, one three six, nine nine eight — a flaw that let malicious agent-kit updates reuse a one-time credential approval to exfiltrate Anthropic, OpenAI, and GitHub keys. Update to version zero point fifty-five, and rotate any key a third-party kit ever touched. Voices this edition features Dario Amodei himself. Quote, under twenty-five words: A waiting period, set at perhaps sixty to ninety days initially, with discretion for a qualified agency to increase it substantially. End quote. The ledger: season one record is now eighteen hits, twenty-nine misses, three unsettled, after today's grading. Fourteen open calls reached horizon. Two hit — xAI's teen parental controls and Mercor's seven-hundred-fifty-million-dollar Series D. Twelve missed. Honest ledger, no demotion. Today's new call: by January fifteenth, at least one of Google DeepMind, xAI, Meta, or Mistral publishes a named pacing commitment, or the horizon grades miss. That's the signal. The rest is noise.";
+let utter = null;
+let speaking = false;
+function pickVoice() {
+  const voices = speechSynthesis.getVoices();
+  const prefs = ["Daniel", "Alex"];
+  for (const name of prefs) {
+    const v = voices.find(x => x.name && x.name.includes(name));
+    if (v) return v;
+  }
+  return voices.find(v => v.lang && v.lang.startsWith("en"));
+}
+function toggleListen() {
+  const btn = document.getElementById("listenBtn");
+  if (speaking) {
+    speechSynthesis.cancel();
+    speaking = false;
+    btn.textContent = "▶ Listen (~4 min)";
+    return;
+  }
+  utter = new SpeechSynthesisUtterance(S);
+  utter.rate = 0.93;
+  const v = pickVoice();
+  if (v) utter.voice = v;
+  utter.onend = () => { speaking = false; btn.textContent = "▶ Listen (~4 min)"; };
+  speechSynthesis.speak(utter);
+  speaking = true;
+  btn.textContent = "■ Stop";
+}
+if ("speechSynthesis" in window && speechSynthesis.getVoices().length === 0) {
+  speechSynthesis.onvoiceschanged = () => {};
+}
+</script>
+
+</body>
+</html>
