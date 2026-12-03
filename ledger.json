@@ -782,6 +782,18 @@
       "graded_on": null,
       "verdict": null,
       "evidence": null
+    },
+    {
+      "id": "2026-12-03-1",
+      "date": "2026-12-03",
+      "call": "Within six weeks, at least one of OpenAI, Anthropic, Google DeepMind, xAI or Meta Superintelligence Labs will publish a primary-source document (blog post, model card, policy filing, or official letter to a regulator) that attaches a specific numeric threshold to a frontier-AI safeguard - a perplexity cutoff, a named evaluation score, a stated recursive-self-improvement waiting period in days, or an equivalent measurable value. Principles-only posts do not count.",
+      "basis": "Three frontier-lab CEOs published posts within 72 hours: Amodei 'We Must Pace the Frontier, Part 2' on 2026-11-30 at darioamodei.com; Altman and Brockman 'People must remain in control of the future' on 2026-12-01 at openai.com; Hassabis publicly endorsing UK PM Burnham's global human-oversight call on 2026-12-01. All three converge on the need for shared constraints; none attaches a number to the safeguards proposed. Competitive incentive to post the first concrete threshold - becoming the default industry floor - is now the loudest unspoken pressure inside frontier-AI governance.",
+      "horizon": "2027-01-15",
+      "test": "By 2027-01-15, inspect primary sources from OpenAI, Anthropic, Google DeepMind, xAI and Meta Superintelligence Labs. HIT if at least one such source publishes a frontier-AI safeguard proposal containing a specific numeric value (perplexity threshold, named evaluation score with a stated cutoff, RSI waiting period measured in days or weeks, or equivalent). MISS if the horizon passes with only qualitative principles across all five labs. UNSETTLED only if a lab publishes a formula or framework whose numeric value is deferred to a separate, unpublished document.",
+      "status": "OPEN",
+      "graded_on": null,
+      "verdict": null,
+      "evidence": null
     }
   ]
 }
