@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Above The Noise — 3 December 2026</title>
+<style>
+  :root {
+    --bg: #0d0a06;
+    --accent: #c9a84c;
+    --accent-dim: #8a7332;
+    --text: #e0d4b8;
+    --muted: #8f8468;
+    --rule: #2a2418;
+    --miss: #c77070;
+    --unsettled: #8a8273;
+  }
+  * { box-sizing: border-box; }
+  html, body { background: var(--bg); color: var(--text); margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 24px 56px;
+    overflow-x: hidden;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent-dim); }
+  a:hover { border-bottom-style: solid; }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 12px 0;
+    margin: 18px 0;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .bar a, .bar span {
+    white-space: nowrap;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 2px;
+  }
+  .nav-mid { display: inline-flex; gap: 0; align-items: center; }
+  .nav-mid a { color: var(--accent); margin: 0 9px; }
+  .bar .next { color: var(--muted); }
+
+  h1.masthead {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    margin: 6px 0 2px;
+    color: var(--text);
+  }
+  .tagline {
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 6px;
+  }
+  .dateline {
+    font-size: 15px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 22px;
+  }
+
+  h2 {
+    font-size: 15px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+    margin: 42px 0 18px;
+  }
+  h3 {
+    font-size: 22px;
+    line-height: 1.3;
+    margin: 20px 0 10px;
+    color: var(--text);
+  }
+  .brief, .mw-item { margin: 26px 0; padding-bottom: 20px; border-bottom: 1px dotted var(--rule); }
+  .brief:last-of-type, .mw-item:last-of-type { border-bottom: none; }
+  .brief-meta, .mw-meta {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 4px 0 10px;
+    letter-spacing: 0.04em;
+  }
+  .so-what {
+    display: block;
+    margin-top: 10px;
+    color: var(--accent);
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.5;
+    border-left: 2px solid var(--accent-dim);
+    padding: 2px 0 2px 12px;
+  }
+  .so-what strong { font-style: normal; letter-spacing: 0.08em; }
+
+  .player {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0 18px;
+  }
+  .player button {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 12px 18px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .player button:hover { background: rgba(201, 168, 76, 0.08); }
+  .player .state { font-size: 14px; color: var(--muted); }
+
+  .signal {
+    background: #15110a;
+    border-left: 3px solid var(--accent);
+    padding: 18px 20px;
+    margin: 18px 0;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .ledger-score {
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .ledger-score .hit { color: var(--accent); }
+  .ledger-score .miss { color: var(--miss); }
+  .ledger-score .unsettled { color: var(--unsettled); }
+  .ledger-entry {
+    margin: 14px 0;
+    padding: 12px 14px;
+    border-left: 2px solid var(--rule);
+  }
+  .ledger-entry.open { border-left-color: var(--accent); }
+  .ledger-tag {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .ledger-tag.open { color: var(--accent); }
+  .ledger-tag.hit { color: var(--accent); }
+  .ledger-tag.miss { color: var(--miss); }
+  .ledger-tag.unsettled { color: var(--unsettled); }
+
+  .src-list { padding-left: 0; list-style: none; counter-reset: s; font-size: 15px; }
+  .src-list li {
+    counter-increment: s;
+    margin: 10px 0;
+    padding-left: 32px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .src-list li::before {
+    content: "[" counter(s) "]";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 13px;
+  }
+  .tier {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    margin-left: 4px;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    border-radius: 2px;
+    vertical-align: 1px;
+  }
+  .tier.primary { color: var(--accent); border-color: var(--accent-dim); }
+
+  sup.cite {
+    font-size: 11px;
+    line-height: 0;
+    position: relative;
+    top: -0.5em;
+  }
+  sup.cite a {
+    color: var(--accent);
+    border-bottom: none;
+    padding: 6px 4px;
+    margin: -6px -4px;
+  }
+
+  footer.foot {
+    margin-top: 48px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 20px 16px 48px; font-size: 16px; }
+    h1.masthead { font-size: 32px; }
+    h3 { font-size: 19px; }
+    .bar { font-size: 14px; gap: 8px 10px; }
+    .bar a, .bar span { padding: 10px 2px; min-height: 44px; }
+    .nav-mid a { margin: 0 7px; }
+    .so-what { font-size: 16px; }
+    .signal { padding: 16px 16px; }
+    .player button { padding: 12px 16px; font-size: 14px; }
+    .src-list { font-size: 15px; }
+    .tier { font-size: 11px; }
+    .dateline { font-size: 14px; }
+    .tagline { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<p class="tagline">Above The Noise</p>
+<h1 class="masthead">Above The Noise</h1>
+<p class="tagline" style="color: var(--muted); letter-spacing: 0.12em;">AI &amp; Tech · Signal over noise</p>
+<p class="dateline">Thursday, 3 December 2026</p>
+
+<nav class="bar" aria-label="Edition navigation">
+  <a href="2026-12-02.html">← Yesterday</a>
+  <span class="nav-mid"><a href="./">Today</a><a href="archive.html">Archive</a></span>
+  <span class="next">Tomorrow →</span>
+</nav>
+
+<div class="player">
+  <button id="play-btn" type="button" aria-label="Play audio of today's edition">▶ Listen</button>
+  <span class="state" id="play-state">~4 min</span>
+</div>
+
+<h2>Lead Story</h2>
+<h3>Three frontier labs, one week, the same message: regulate us</h3>
+<p>Inside 72 hours, the three labs that between them own the global frontier of AI capability published separate posts asking governments to put constraints on companies like theirs. Dario Amodei's <a href="https://www.darioamodei.com/post/we-must-pace-the-frontier-part-2">"We Must Pace the Frontier, Part 2"</a> went up on 30 November on his personal site, and announced that Anthropic has pushed its next pre-training run back by at least six weeks and moved 100-plus staff onto alignment, security and monitoring work<sup class="cite"><a href="#s1">[1]</a></sup>. The essay lays out five principles he wants in US law: mandatory pre-deployment risk assessments, independent audits, embedded in-house evaluators, a stated limit on recursive self-improvement, and an initial 60-to-90-day waiting period before a new frontier model can be used to train its successor.</p>
+
+<p>On 1 December, OpenAI published <a href="https://openai.com/index/people-must-remain-in-control-of-the-future">"People must remain in control of the future,"</a> co-signed by Sam Altman and Greg Brockman<sup class="cite"><a href="#s2">[2]</a></sup>. The piece asks every frontier lab to accept two things: evolving industry-wide ceilings on how far superintelligence may outstrip human capability, and proof of safeguards before any model is allowed to cross the next threshold. The strongest line, in their own words: <em>"We would rather never build superintelligence than build it in a way that surrenders humanity's control over its own future."</em> It proposes perplexity — OpenAI's self-described rough proxy for model IQ — as the first shared benchmark the industry agrees to measure against.</p>
+
+<p>And on 1 December in London, Demis Hassabis publicly backed UK PM Andy Burnham's call for a global framework to keep humans in the loop of frontier AI — the third frontier CEO on record this week endorsing external constraint<sup class="cite"><a href="#s3">[3]</a></sup>. Axios's framing, after reading all three: the labs building the systems are telling us plainly that they do not trust themselves to govern this alone.</p>
+
+<p>Two things make this unusual. The first is the sequencing: none of the three posts is a reaction to the other two, yet all three landed inside a single news cycle, and all three concede the same point — that the market incentives inside frontier labs no longer line up with the risk they privately see. The second is the asymmetry in what each lab proposes. Anthropic wants binding legislation and a government regulator. OpenAI wants shared industry standards, not a government enforcer. Google DeepMind endorses international coordination. The gap between those three positions is where the next twelve months of AI governance will be fought — not over whether to constrain frontier development, but over who gets to hold the brake.</p>
+
+<p class="so-what"><strong>So what:</strong> If your product depends on a specific frontier model, assume a six-to-twelve-week release stretch between generations is now the default cadence from Anthropic — and quite possibly from OpenAI inside 2027 — and plan capacity, pricing, and deprecation windows against that longer cycle, not the 2025 one.</p>
+
+<h2>The Briefs</h2>
+
+<div class="brief">
+  <h3><a href="https://casrai.org/news/eu-ai-act-2-december-2026-obligations-article-50">EU AI Act Article 50 marking takes effect — CASRAI</a></h3>
+  <p class="brief-meta">2 December · policy</p>
+  <p>The Article 50(2) grace period for generative AI systems already on the EU market before 2 August 2026 ended yesterday<sup class="cite"><a href="#s4">[4]</a></sup>. Those systems must now mark synthetic audio, image, video and text in a machine-readable form — watermarks or embedded metadata — detectable as AI-generated. Two new outright prohibitions also take effect: non-consensual intimate deepfakes of identifiable people and AI-generated child sexual abuse material. Headline fines reach €35M or 7% of worldwide turnover.</p>
+  <p class="so-what"><strong>So what:</strong> Any EU-facing product that emits synthetic output needs a verified C2PA or SynthID-style marker on every artefact as of yesterday — audit your pipeline now, because the first enforcement cases will target the laggards, not the reluctant.</p>
+</div>
+
+<div class="brief">
+  <h3><a href="https://finance.yahoo.com/technology/ai/articles/apple-lawsuit-claims-openai-stole-123000613.html">Apple expands OpenAI trade-secret lawsuit to 481 items — Yahoo Finance / Reuters</a></h3>
+  <p class="brief-meta">2 December · litigation</p>
+  <p>Apple's amended complaint, filed this week, raises its asserted trade secrets from 104 to 481 and names former iPhone VP Tang Tan — now OpenAI's chief hardware officer — as the central figure<sup class="cite"><a href="#s5">[5]</a></sup>. Forensic evidence from a second ex-Apple engineer's MacBook is attached. OpenAI has countersued, accusing Apple of weaponising internal policies to trap departing employees. Apple's lawyers called 481 "the tip of the iceberg."</p>
+  <p class="so-what"><strong>So what:</strong> If you're hiring from a hardware company into a consumer-AI role, tighten clean-room onboarding and device-wipe checks on day one — this filing just made every discovery request in that pattern templatable.</p>
+</div>
+
+<div class="brief">
+  <h3><a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/">OpenAI drops Dots to ChatGPT Plus worldwide — OpenAI</a></h3>
+  <p class="brief-meta">2 December · product</p>
+  <p>Dots — OpenAI's always-on proactive assistants that live outside a chat turn and ping you when something happens — moved from the $200 Pro tier to $20 Plus globally, and expanded onto Plus, Pro and Business plans in the EEA, UK and Switzerland<sup class="cite"><a href="#s6">[6]</a></sup>. Dots on Plus, Pro and Business get a temporarily extended usage allowance with no stated end date; Enterprise gets Dots on by default.</p>
+  <p class="so-what"><strong>So what:</strong> Your users now have an OpenAI-owned background agent surface for roughly the price of a sandwich — treat Dots as the default notification competitor to anything you were planning to ship on top of email or Slack.</p>
+</div>
+
+<div class="brief">
+  <h3><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-Vera-Rubin-NVL72-Space-Computing-Platform-in-Partnership-With-SpaceX/default.aspx">NVIDIA + SpaceX unveil Kyber Galaxy orbital data-centre hardware — NVIDIA</a></h3>
+  <p class="brief-meta">1 December · infrastructure</p>
+  <p>NVIDIA Space Computing is a full-stack platform built around a space-rated Vera Rubin NVL72 rack — 72 Rubin GPUs and 36 Vera CPUs — co-designed with SpaceX for its Starmind orbital-compute spacecraft<sup class="cite"><a href="#s7">[7]</a></sup>. CUDA, cuGeo and the new GeoNeMo toolkit are being ported to orbit. First launch targeted Q4 2027, meaningful scale in 2028. Solar power and radiative cooling; pitched as inference capacity "beyond the power and cooling limits of Earth."</p>
+  <p class="so-what"><strong>So what:</strong> This is an infrastructure signpost, not a 2026 compute option — but if your product's five-year cost model assumes Earth-bound hyperscaler pricing forever, add "orbital-inference" as a 2028-plus budget scenario and watch for the first customer-facing SLA.</p>
+</div>
+
+<h2>Model Watch</h2>
+
+<div class="mw-item">
+  <h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Gemini 4 Live &amp; Gemini 4 Live Translate — Google</a></h3>
+  <p class="mw-meta">2 December · Google · time-to-first-audio 0.39s · SynthID watermark on all speech</p>
+  <p>Real-time audio models with 3× lower latency than Gemini 3.8 Live, 2,000+ preset voices, custom voice replication for Tier 3 projects, 70+ languages for Translate, and a high-thinking mode scoring 79.6 on Tau Voice v2<sup class="cite"><a href="#s8">[8]</a></sup>. Shipping today in Gemini Live, Search Live, Google AI Studio, the Gemini Live API and Antigravity; intelligent eyewear 10 December. Trade coverage via SiliconANGLE<sup class="cite"><a href="#s9">[9]</a></sup>.</p>
+  <p class="so-what"><strong>So what:</strong> At 0.39s to first audio, the voice-agent UX bar just moved — if your voice product still has a one-second-plus gap after the user stops talking, it now feels broken, and Google will say so on the box.</p>
+</div>
+
+<div class="mw-item">
+  <h3><a href="https://www.aboutamazon.com/amazon-ergo">Amazon Ergo — Amazon (open weights)</a></h3>
+  <p class="mw-meta">1 December · Amazon · 1.1T params MoE / 55B active · 1M context · weights open (MXFP4 / MXFP8 / BF16)</p>
+  <p>Amazon's first internally developed open-weights model, pitched at agentic coding<sup class="cite"><a href="#s10">[10]</a></sup>. Available on Bedrock, Kiro and Hugging Face. $0.03 / M input tokens (cached) and $3 / M output tokens on managed; up to 2,200 tok/s in Turbo mode on Trainium3. Independent write-up in TechCrunch<sup class="cite"><a href="#s11">[11]</a></sup>.</p>
+  <p class="so-what"><strong>So what:</strong> If your coding-agent pipeline is currently Sonnet- or GPT-dependent, Ergo is the first open-weights alternative with a 1M window and a credible Trainium cost story — worth a measured eval against your existing agent harness this week, not next quarter.</p>
+</div>
+
+<div class="mw-item">
+  <h3>GPT-6.2 Cyber — OpenAI (gated, no public post yet)</h3>
+  <p class="mw-meta">1 December · OpenAI · security-tuned · early access via API, Codex, Amazon Bedrock</p>
+  <p>Announced at AWS re:Invent as a security-focused model with "unprecedented offensive and defensive capability" and improved token efficiency<sup class="cite"><a href="#s12">[12]</a></sup>. No benchmarks published and, notably, no dedicated openai.com post yet — the model is gated behind OpenAI's Daybreak programme and distributed through AWS Bedrock with a paired $25M AWS-credits subsidy for healthcare and finance customers.</p>
+  <p class="so-what"><strong>So what:</strong> A frontier lab just shipped a cyber-capable model before publishing a model card — treat any claim about GPT-6.2 Cyber as unverified until OpenAI posts one, and do not quote its capabilities in a security proposal yet.</p>
+</div>
+
+<h2>Voices</h2>
+<p><strong>Fei-Fei Li</strong> — co-director of the Stanford Human-Centered AI Institute, co-founder of World Labs (acquired by AMD for $8.2B last month, where she is now EVP and chief scientist), and the author of ImageNet.</p>
+<p>Walter Isaacson's new podcast <em>The Builders</em> released its Fei-Fei Li episode on 1 December — <a href="https://podcasts.apple.com/us/podcast/fei-fei-li-taught-ai-to-see-now-she-wants-it-to-understand/id6820674378?i=1000805011504">"Fei-Fei Li Taught AI to See. Now She Wants It to Understand the World"</a><sup class="cite"><a href="#s13">[13]</a></sup>. The 40-minute conversation covers spatial intelligence and world models — Li's long-held argument that language-only models hit a ceiling until they learn to represent the physical world — and then takes a sharp turn into the question of AI in warfare. Isaacson pushes her on Ukraine, Iran and Palmer Luckey; Li, who in 2018 publicly opposed weaponising AI research, declines to restate that position and argues instead that it is not realistic to imagine AI tools will stay out of defence work<sup class="cite"><a href="#s14">[14]</a></sup>. She still refuses to issue a blanket endorsement of military contracts, framing the outcome as a question about people, not code.</p>
+<p>For builders, the useful stretch is roughly the first half on world models and spatial intelligence — the clearest short explanation available of why Li took AMD's offer and what World Labs intends to ship next. The second half is a public walking-back of a 2018 position by a founding figure of the field, and it is already reshaping the hiring conversation around defence-adjacent AI roles.</p>
+<p class="so-what"><strong>So what:</strong> If you are a builder thinking about world-model work or evaluating a defence-adjacent role, this is the 40 minutes to listen to — Li has stopped drawing a line she drew eight years ago, and the industry's recruiters will treat that as permission.</p>
+
+<h2>Today's Signal</h2>
+<div class="signal">
+  <p>Within a single news cycle, three frontier-lab CEOs published posts asking for external constraint on companies like theirs — and on the same day, the EU's Article 50 marking rules went live. The pattern worth watching is no longer <em>which lab ships the next model</em>; it is <em>which lab first attaches a specific number to a safeguard.</em> Principles are cheap. Perplexity ceilings, RSI speed-limits, and audit cadences in days are not. Whoever posts the first number becomes the default floor the others have to clear.</p>
+</div>
+
+<h2>The Ledger</h2>
+<p class="ledger-score">Season 1 · <span class="hit">18</span>–<span class="miss">29</span> · <span class="unsettled">3 UNSETTLED</span> · 65 calls logged since 2026-08-13</p>
+
+<div class="ledger-entry">
+  <p class="ledger-tag">Graded today</p>
+  <p>No open call reaches its horizon today. Fifteen calls remain open; the next horizons fall between 10 December and mid-January.</p>
+</div>
+
+<div class="ledger-entry open">
+  <p><span class="ledger-tag open">New · OPEN</span> &nbsp; horizon 2027-01-15</p>
+  <p><strong>Call:</strong> Within six weeks of today, at least one of OpenAI, Anthropic, Google DeepMind, xAI or Meta Superintelligence Labs publishes a primary-source document (blog post, model card, policy filing or official letter to a regulator) that attaches a <em>specific numeric threshold</em> to a frontier-AI safeguard — a perplexity cutoff, a named eval score, a stated recursive-self-improvement waiting period in days, or an equivalent measurable value. Principles-only posts do not count.</p>
+  <p><strong>Basis:</strong> Amodei's Part 2, Altman/Brockman's "People must remain in control", and Hassabis's endorsement of Burnham all landed inside 72 hours with converging language and no numbers. Competitive pressure to "post the first number" is now the loudest unspoken incentive in frontier AI governance.</p>
+  <p><strong>Test:</strong> By 2027-01-15, a primary-source post from one of the five labs names a specific numeric safeguard value. HIT if yes with the number legible on the page. MISS if the horizon passes with only qualitative principles. UNSETTLED only if a post publishes a formula or threshold whose numeric value is deferred to a separate, unpublished document.</p>
+</div>
+
+<h2>Sources</h2>
+<ol class="src-list">
+  <li id="s1">Dario Amodei — <a href="https://www.darioamodei.com/post/we-must-pace-the-frontier-part-2">"We Must Pace the Frontier, Part 2"</a> <span class="tier primary">primary</span></li>
+  <li id="s2">OpenAI — <a href="https://openai.com/index/people-must-remain-in-control-of-the-future">"People must remain in control of the future"</a> (Altman &amp; Brockman) <span class="tier primary">primary</span></li>
+  <li id="s3">Axios — <a href="https://www.axios.com/2026/12/02/anthropic-openai-google-ai-regulation-plea">"Top AI builders are telling us plainly: They don't trust themselves to control what they're making"</a> <span class="tier">tier-1</span></li>
+  <li id="s4">CASRAI — <a href="https://casrai.org/news/eu-ai-act-2-december-2026-obligations-article-50">"EU AI Act: what applies from 2 December 2026"</a> <span class="tier">trade</span> (reporting on Regulation (EU) 2024/1689 and Commission Communication C/2026/6005)</li>
+  <li id="s5">Yahoo Finance — <a href="https://finance.yahoo.com/technology/ai/articles/apple-lawsuit-claims-openai-stole-123000613.html">"Apple lawsuit claims OpenAI stole 481 trade secrets to power its hardware push"</a> <span class="tier">tier-1</span></li>
+  <li id="s6">OpenAI — <a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/">"Bringing dots to more people in ChatGPT"</a> <span class="tier primary">primary</span></li>
+  <li id="s7">NVIDIA Investor Relations — <a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-Vera-Rubin-NVL72-Space-Computing-Platform-in-Partnership-With-SpaceX/default.aspx">"NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX"</a> <span class="tier primary">primary</span></li>
+  <li id="s8">Google — <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">"Introducing Gemini 4 Live and Gemini 4 Live Translate"</a> <span class="tier primary">primary</span></li>
+  <li id="s9">SiliconANGLE — <a href="https://siliconangle.com/2026/12/02/googles-gemini-4-live-and-gemini-4-live-translate-models-are-much-faster-and-smarter/">"Google's Gemini 4 Live and Gemini 4 Live Translate models are much faster and smarter"</a> <span class="tier">trade</span></li>
+  <li id="s10">Amazon — <a href="https://www.aboutamazon.com/amazon-ergo">"Introducing Amazon Ergo: A fast, cost-effective open-weights model"</a> <span class="tier primary">primary</span></li>
+  <li id="s11">TechCrunch — <a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/">"Amazon releases its first open-weight model, Ergo, to protect enterprise 'exhaust'"</a> <span class="tier">tier-1</span></li>
+  <li id="s12">Digit — <a href="https://www.digit.in/news/general/openai-announces-gpt-62-cyber-ai-model-claims-it-offers-unprecedented-cybersecurity-capabilities.html">"OpenAI announces GPT-6.2 Cyber AI model, claims it offers unprecedented cybersecurity capabilities"</a> <span class="tier">trade</span></li>
+  <li id="s13">Apple Podcasts — <a href="https://podcasts.apple.com/us/podcast/fei-fei-li-taught-ai-to-see-now-she-wants-it-to-understand/id6820674378?i=1000805011504">"Fei-Fei Li Taught AI to See. Now She Wants It to Understand the World" — The Builders with Walter Isaacson (iHeart / Kaleidoscope)</a> <span class="tier primary">primary</span></li>
+  <li id="s14">Fortune — <a href="https://fortune.com/2026/11/29/fei-fei-li-godmother-ai-war-inevitable-defend-peace-military/">"'Godmother of AI' Fei-Fei Li once said weaponizing AI went against her principles. Now she says war will use it"</a> <span class="tier">tier-1</span></li>
+</ol>
+
+<nav class="bar" aria-label="Edition navigation (bottom)">
+  <a href="2026-12-02.html">← Yesterday</a>
+  <span class="nav-mid"><a href="./">Today</a><a href="archive.html">Archive</a></span>
+  <span class="next">Tomorrow →</span>
+</nav>
+
+<footer class="foot">
+  <p>Content is AI-synthesized. Links point to original sources.</p>
+</footer>
+
+<script>
+  const S = "Above The Noise. Thursday, the third of December, twenty twenty-six. Today's signal is this. Inside seventy-two hours, the three labs that between them own the global frontier of artificial intelligence have each published a separate post asking governments to put constraints on companies like theirs. Dario Amodei at Anthropic published Part Two of 'We Must Pace the Frontier' on the thirtieth of November, and said Anthropic has pushed its next pre-training run back by at least six weeks. Sam Altman and Greg Brockman at OpenAI published 'People Must Remain in Control of the Future' on the first of December, with the line, quote, we would rather never build superintelligence than build it in a way that surrenders humanity's control over its own future. And on the first of December in London, Demis Hassabis at Google DeepMind publicly endorsed the UK Prime Minister's call for a global framework to keep humans in the loop. Three CEOs. One cycle. The same message. The gap between them is already visible. Anthropic wants binding legislation. OpenAI wants shared industry standards, without a government enforcer. DeepMind endorses international coordination. That gap is where the next year of AI governance will be fought. In the briefs. Yesterday the European Union's Article Fifty marking rules went live for generative systems that were already on the EU market before August. Synthetic audio, image, video and text must now carry a machine-readable marker. Non-consensual intimate deepfakes and AI-generated child sexual material are now outright banned. Fines reach thirty-five million euros or seven percent of worldwide turnover. Apple has expanded its trade-secret lawsuit against OpenAI from one hundred and four items to four hundred and eighty-one, centred on former iPhone vice president Tang Tan, now OpenAI's chief hardware officer. OpenAI has countersued. OpenAI has dropped its always-on 'Dots' proactive assistants down to the twenty-dollar Plus tier, worldwide, and into the European Economic Area, the UK and Switzerland. NVIDIA and SpaceX have unveiled Kyber Galaxy, a space-rated Vera Rubin rack with seventy-two Rubin GPUs and thirty-six Vera CPUs, destined for orbital data centres starting in late twenty twenty-seven. Model watch. Google has shipped Gemini Four Live and Gemini Four Live Translate, cutting time to first audio to zero point three nine seconds, more than three times faster than the previous generation, with over two thousand preset voices and seventy languages for translation. Amazon has released Ergo, its first open-weights model: a one point one trillion parameter mixture-of-experts with fifty-five billion active parameters, a one-million-token context window, and weights downloadable in three precisions. OpenAI has announced GPT-six-point-two Cyber at AWS re-invent, a security-focused model with no published benchmarks and no dedicated blog post yet, gated behind OpenAI's Daybreak programme and distributed through AWS Bedrock. Voices. Walter Isaacson's new podcast The Builders released its Fei-Fei Li episode on the first of December. The forty minutes cover spatial intelligence and world models, and then, notably, Li publicly walks back her twenty-eighteen opposition to weaponising AI, arguing it is no longer realistic to imagine AI tools will stay out of defence work. She still refuses a blanket endorsement of military contracts. For builders thinking about defence-adjacent roles, this is the one to listen to. Today's ledger. Season one record: eighteen hits, twenty-nine misses, three unsettled, across sixty-five calls logged since August. No open call reaches its horizon today. Today's new call, open through the fifteenth of January: within six weeks, at least one of the five frontier labs will publish a primary-source document attaching a specific numeric threshold to a frontier-AI safeguard. A perplexity cutoff, a named eval score, or a recursive self-improvement waiting period in days. Principles-only posts do not count. That's today's edition. Signal over noise. See you tomorrow.";
+
+  const btn = document.getElementById('play-btn');
+  const state = document.getElementById('play-state');
+  let utter = null;
+  let playing = false;
+
+  function pickVoice() {
+    const voices = window.speechSynthesis.getVoices();
+    const want = ['Daniel', 'Alex', 'Samantha'];
+    for (const name of want) {
+      const v = voices.find(v => v.name === name);
+      if (v) return v;
+    }
+    return voices.find(v => v.lang && v.lang.startsWith('en')) || voices[0] || null;
+  }
+
+  function stop() {
+    window.speechSynthesis.cancel();
+    playing = false;
+    btn.textContent = '▶ Listen';
+    state.textContent = '~4 min';
+  }
+
+  function start() {
+    utter = new SpeechSynthesisUtterance(S);
+    utter.rate = 0.93;
+    const v = pickVoice();
+    if (v) utter.voice = v;
+    utter.onend = () => { playing = false; btn.textContent = '▶ Listen'; state.textContent = 'done'; };
+    utter.onerror = () => { playing = false; btn.textContent = '▶ Listen'; state.textContent = 'error'; };
+    window.speechSynthesis.speak(utter);
+    playing = true;
+    btn.textContent = '■ Stop';
+    state.textContent = 'speaking…';
+  }
+
+  btn.addEventListener('click', () => {
+    if (!('speechSynthesis' in window)) {
+      state.textContent = 'not supported';
+      return;
+    }
+    if (playing) stop(); else start();
+  });
+
+  if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined) {
+    window.speechSynthesis.onvoiceschanged = () => { /* voices now loaded */ };
+  }
+</script>
+
+</body>
+</html>
