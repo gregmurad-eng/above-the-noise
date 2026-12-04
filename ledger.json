@@ -794,6 +794,18 @@
       "graded_on": null,
       "verdict": null,
       "evidence": null
+    },
+    {
+      "id": "2026-12-04-1",
+      "date": "2026-12-04",
+      "call": "The 2 December nine-company PQC joint statement (Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, Oracle) is a forcing function, not a ceremonial endorsement: within six weeks at least two of the nine signatories will publish a product-specific, dated PQC-rollout commitment or a public rollout-coverage dashboard tied to a named service.",
+      "basis": "Nine of the largest cloud, AI and infrastructure companies co-signed a joint statement backing NSA guidance to 'accelerate the migration as soon as possible'. The statement itself sets no deadline, but Google, Cloudflare and Microsoft already have internal 2029 targets and Cloudflare CEO Matthew Prince amplified the message within 24 hours with urgent personal language ('Do not ignore this... post-AI standards'). Joint statements that endorse urgency without naming a date typically force concrete commitments within weeks as competitors race to be first.",
+      "horizon": "2027-01-15",
+      "test": "By 2027-01-15, at least two of Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, Oracle publish a product-specific, dated PQC-rollout commitment or a public rollout-coverage dashboard tied to a named service, evidenced by a primary source from the signatory. Aspirational language ('we are migrating', 'as soon as possible') does not count. Pre-existing 2029 internal targets already public before 2026-12-02 do not count.",
+      "status": "OPEN",
+      "graded_on": null,
+      "verdict": null,
+      "evidence": null
     }
   ]
 }
