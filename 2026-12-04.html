@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Above The Noise — Friday, 4 December 2026</title>
+<style>
+:root{--bg:#0d0a06;--accent:#c9a84c;--text:#e0d4b8;--muted:#8a7f66;--miss:#b0574a;--rule:#28231a;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+body{max-width:740px;margin:0 auto;padding:28px 22px 60px;font-size:17px;overflow-wrap:break-word;word-wrap:break-word}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(201,168,76,.28)}
+a:hover{border-bottom-color:var(--accent)}
+h1{font-size:34px;letter-spacing:.5px;margin:4px 0 2px;color:var(--accent);font-weight:400}
+h2{font-size:14px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin:34px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--rule);font-weight:700}
+h3{font-size:19px;color:var(--text);margin:18px 0 6px;font-weight:600;line-height:1.3}
+h3 a{color:var(--text);border-bottom-color:rgba(224,212,184,.2)}
+.tag{font-size:14px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.dateline{font-size:15px;color:var(--muted);margin:0 0 20px;font-style:italic}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:14px 0 24px;font-size:14px;letter-spacing:1px}
+.bar a,.bar .next{white-space:nowrap;padding:6px 2px;min-height:44px;display:inline-flex;align-items:center}
+.nav-mid{display:inline-flex;flex-wrap:wrap;gap:10px 18px;flex:1;justify-content:center}
+.nav-mid a{margin:0 9px;color:var(--accent)}
+.next{color:var(--muted);margin-left:auto}
+.listen{margin:4px 0 24px}
+.listen button{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:12px 20px;font-family:Georgia,serif;font-size:15px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;min-height:44px}
+.listen button:hover{background:var(--accent);color:var(--bg)}
+.sowhat{color:var(--accent);font-style:italic;margin-top:6px;display:block;font-size:16px}
+.sowhat::before{content:"So what: ";font-style:normal;letter-spacing:1px;font-size:14px;text-transform:uppercase;color:var(--accent)}
+sup.cite{font-size:11px;line-height:0}
+sup.cite a{padding:6px 4px;margin:-6px -4px;border-bottom:0}
+blockquote{margin:14px 0 14px 0;padding:10px 16px;border-left:3px solid var(--accent);color:var(--text);font-size:17px;font-style:italic;background:rgba(201,168,76,.05)}
+.signal{border:1px solid var(--accent);padding:18px 20px;margin:14px 0 8px;background:rgba(201,168,76,.06)}
+.brief{border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:14px}
+.brief:last-of-type{border-bottom:0}
+.srclist{list-style:decimal;padding-left:22px;font-size:15px;color:var(--text)}
+.srclist li{margin:6px 0}
+.tier{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:1px 6px;margin-left:6px;border:1px solid var(--muted);color:var(--muted);border-radius:2px;display:inline-block}
+.tier.primary{color:var(--accent);border-color:var(--accent)}
+.ledger{font-size:16px}
+.verdict-hit{color:var(--accent);font-weight:600;letter-spacing:1px}
+.verdict-miss{color:var(--miss);font-weight:600;letter-spacing:1px}
+.verdict-unsettled{color:var(--muted);font-weight:600;letter-spacing:1px}
+.verdict-open{color:var(--muted);font-weight:600;letter-spacing:1px}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+@media (max-width:480px){
+body{font-size:16px;padding:20px 16px 50px}
+h1{font-size:28px}
+h2{font-size:13px}
+h3{font-size:18px}
+.bar{font-size:14px;gap:10px 14px}
+.nav-mid a{margin:0 9px}
+.dateline{font-size:14px}
+.srclist{font-size:14px}
+sup.cite a{padding:8px 6px;margin:-8px -6px}
+.listen button{padding:12px 18px;min-height:44px}
+blockquote{font-size:16px}
+.ledger{font-size:15px}
+.sowhat{font-size:15px}
+.tag{font-size:13px}
+.tier{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<div class="tag">Above The Noise</div>
+<h1>Above The Noise</h1>
+<div class="dateline">AI &amp; Tech · Signal over noise · Friday, 4 December 2026</div>
+
+<nav class="bar"><a href="2026-12-03.html">← YESTERDAY</a><span class="nav-mid"><a href="./">Today</a><a href="archive.html">Archive</a></span><span class="next">TOMORROW →</span></nav>
+
+<div class="listen">
+<button id="play">▶ Listen (≈4 min)</button>
+<button id="stop" style="display:none">■ Stop</button>
+</div>
+
+<h2>Lead Story</h2>
+
+<h3>Nine tech giants and the NSA push post-quantum migration from roadmap item to operational order</h3>
+
+<p>Inside seventy-two hours the world's largest cloud, AI and infrastructure companies have moved post-quantum cryptography from "project we'll finish by 2029" to "accelerate immediately." On <strong>2 December</strong>, Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle co-signed a joint statement endorsing the U.S. government's push to migrate every encrypted system to the NIST Post-Quantum Cryptography standards "as soon as possible"<sup class="cite"><a href="#s1">[1]</a></sup>. The nine-company signature list is itself the story: it is the first time this exact group of hyperscalers, frontier labs and consumer-device makers has co-signed anything.</p>
+
+<p>The statement was issued one day after an NSA cybersecurity advisory on <strong>1 December</strong> urged owners, operators and vendors of National Security Systems to "immediately" accelerate PQC adoption — a tone the NSA almost never uses in public<sup class="cite"><a href="#s2">[2]</a></sup>. Federal News Network called it a "strategic call to arms"<sup class="cite"><a href="#s3">[3]</a></sup>. The NSA also told federal buyers to write its approved CNSA 2.0 quantum-resistant algorithms into procurement contracts ahead of the 2027 mandate, which operationalises the warning in the budget cycle, not the research agenda.</p>
+
+<p>And on <strong>3 December</strong>, Cloudflare CEO Matthew Prince amplified the message in his own voice on X, picked up by Daring Fireball and by Simon Willison, saying flatly: <em>"Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it's a big deal."</em><sup class="cite"><a href="#s4">[4]</a></sup><sup class="cite"><a href="#s5">[5]</a></sup> In a separate reply Prince named the surface area — anything that uses RSA or Elliptic Curve cryptography — and rebranded the migration "post-AI," making explicit what the formal statement only implies: the accelerated pressure is coming from AI-assisted cryptanalysis, not quantum hardware<sup class="cite"><a href="#s6">[6]</a></sup>. Fortune framed the sequencing plainly: the NSA advisory arrived "days after Anthropic's cryptography breakthrough," a chain the companies themselves are declining to elaborate on in public<sup class="cite"><a href="#s7">[7]</a></sup>.</p>
+
+<p>Two things are notable in what the joint statement does not do. It sets no shared deadline, even though Google, Cloudflare and Microsoft already have internal 2029 targets. And it does not describe a specific vulnerability — only that the signatories "strongly support" acceleration. That combination — maximum co-signatory weight, maximum urgency language, minimum technical specificity — is the shape of a briefing the companies cannot fully share but have been asked to publicly back. The missing deadline is where the next six weeks will be fought: with nine hyperscalers endorsing urgency without a date, any one of them that publishes a concrete migration commitment first sets the floor for the others.</p>
+
+<span class="sowhat">If your service or CI/CD terminates TLS, signs artifacts, or stores long-lived encrypted blobs on RSA or ECDSA, you now have a defensible reason to move PQC up your roadmap this quarter — "harvest now, decrypt later" means traffic captured today is already in the threat model.</span>
+
+<h2>The Briefs</h2>
+
+<div class="brief">
+<h3><a href="https://en.oninvest.com/article/top-stories-this-morning-anthropic-to-join-the-nasdaq-100-openai-falls-short-of-revenue-target">Anthropic to join Nasdaq-100 on 21 December; OpenAI misses Q4 revenue target by ~20% — Oninvest / WSJ</a></h3>
+<p>Nasdaq confirmed this morning that Anthropic will be added to the Nasdaq 100 index before the market open on <strong>21 December</strong>, roughly five weeks after its 19 November IPO<sup class="cite"><a href="#s8">[8]</a></sup>. JPMorgan estimates index inclusion will generate ~$12B of forced demand from passive funds. The lock-up on ~303M shares expires 15 December — so the index bid and the insider sell-side hit the tape in the same week. Separately, the Wall Street Journal reports OpenAI's annualised revenue sat at ~$50B in November, flat for two months and roughly 20% below its own Q4 target, with a "lacklustre" GPT-6.2 launch blamed for the stall.</p>
+<span class="sowhat">If you're hedging model-provider lock-in, the two biggest numbers in AI right now are pointing opposite directions this month — plan procurement with both tracks live.</span>
+</div>
+
+<div class="brief">
+<h3><a href="https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html">React2Keys: AI-run campaign steals 50,000 credentials from 19,000 Next.js hosts — The Hacker News</a></h3>
+<p>The <em>ThreatsDay</em> rollup of 3 December documents "React2Keys," a fully automated pipeline that polls six public Certificate Transparency logs every three minutes, queues each newly issued TLS cert for scanning, and exploits CVE-2025-55182 in Next.js to pull API keys<sup class="cite"><a href="#s9">[9]</a></sup>. Harvested keys include Anthropic, OpenAI and Google Gemini provider tokens alongside AWS, Azure and GCP credentials. Total take so far: 50,000 credentials across 400 organisations. A separate agentic framework, ARTex, is credited with breaching 100+ financial-sector targets in Southeast Asia in a month.</p>
+<span class="sowhat">If an AI provider API key lives anywhere on a public-facing Next.js box, assume it is being enumerated by an automated agent from the moment its certificate is issued — rotate and gateway it today.</span>
+</div>
+
+<div class="brief">
+<h3><a href="https://www.strix.ai/cve/CVE-2026-47597">NVIDIA driver CVE-2026-47597: unprivileged GPU pod to host root — Stealthium / NVIDIA PSIRT</a></h3>
+<p>A use-after-free in NVIDIA's open-source GPU kernel-module <em>Resource Server</em> (CVSS 7.8) can be triggered from an unprivileged local user via a missing self-reference guard in the map cleanup path<sup class="cite"><a href="#s10">[10]</a></sup>. Security firm Stealthium confirms a working path from a vanilla container — no privileged flag, no host-PID namespace, no host network — to root on the underlying host, provided the container has GPU device-node access<sup class="cite"><a href="#s11">[11]</a></sup>. Fixes land in GeForce 610.60 / RTX-Quadro 610.88+616.92 / GeForce 616.56; the R575 branch has no patch.</p>
+<span class="sowhat">If you run multi-tenant GPU inference on a shared cluster, patch tonight — this is the first high-CVSS driver bug of 2026 that cleanly escapes an unprivileged GPU pod, and it will show up in red-team reports within a week.</span>
+</div>
+
+<div class="brief">
+<h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-25130">CVE-2026-25130: argument injection in the Cybersecurity AI agent framework — NVD</a></h3>
+<p>The open-source <em>Cybersecurity AI</em> (CAI) framework — a popular toolkit for building autonomous red-team agents — passes user-controlled input directly to <code>subprocess.Popen()</code> with <code>shell=True</code> across multiple function tools through v0.5.10<sup class="cite"><a href="#s12">[12]</a></sup>. Any prompt that persuades the agent to invoke the affected tool with attacker-controlled arguments executes arbitrary shell commands on the host. The agent-framework equivalent of a classic Python/shell footgun — in a framework whose explicit job is to be pointed at hostile input.</p>
+<span class="sowhat">If you ship any agent that composes shell commands from LLM output, audit for <code>shell=True</code> this week — the CAI pattern is the one every "my agent runs scripts" repo copied in 2025.</span>
+</div>
+
+<h2>Model Watch</h2>
+
+<div class="brief">
+<h3><a href="https://huggingface.co/blog/qwen4">Qwen4-35B-A3B — Alibaba Qwen team (Apache 2.0, open weights)</a></h3>
+<p>First open-weight drop of the Qwen 4 family, posted to Hugging Face and ModelScope on <strong>4 December</strong><sup class="cite"><a href="#s13">[13]</a></sup>. Multimodal MoE: ~35B main parameters, ~3.8B active per token, plus ~20.5B Per-Layer N-gram Embedding params (~56B total). Native 1M-token context, text + image + video input, 256 routed experts. Weights shipped day-zero in BF16, FP8, OMLX (Apple Silicon) and three GGUF quantizations (Q4_K_M / Q6_K / Q8_0) with llama.cpp, vLLM, SGLang and MLX integration landing simultaneously. Apache 2.0 — commercial use permitted outright.</p>
+<span class="sowhat">The Q4_K_M quant runs in ~24 GB VRAM, so this is the first native-1M-context multimodal model a serious builder can self-host on a single 4090 — budget a weekend to benchmark it against your Gemini Flash spend.</span>
+</div>
+
+<div class="brief">
+<h3><a href="https://developers.google.com/health-ai-developer-foundations/medgemma/model-card">MedGemma 2 — Google DeepMind (health-AI, open weights with HAI-DEF terms)</a></h3>
+<p>Released <strong>3 December</strong> in two instruction-tuned checkpoints<sup class="cite"><a href="#s14">[14]</a></sup>. <em>MedGemma 2 4B</em> is a compact multimodal variant (~8B total, 4.5B effective) with on-device medical audio transcription, aimed at edge and mobile. <em>MedGemma 2 26B MoE</em> is a server-side Mixture-of-Experts (25.2B total, 3.8B active) with native tool calling, chain-of-thought clinical reasoning and clinical grounding via RAG over reference materials. 128K context. Both built on Gemma 4 and post-trained on de-identified radiology, pathology, dermatology and clinical-record datasets. Licensed under the Google Health AI Developer Foundations terms — more restrictive than Qwen's Apache 2.0, less restrictive than a frontier API.</p>
+<span class="sowhat">If you were waiting for a credible open-weight medical model with native tool calling, this is now the strongest candidate on Hugging Face — but note the HAI-DEF click-through, which is not an open-source licence.</span>
+</div>
+
+<div class="brief">
+<h3><a href="https://www.zeniteq.com/news/minimax-m4-launches-with-1m-context-and-api-access-sms8xv">MiniMax M4 — MiniMax (2.74T MoE, API only pending safety evals)</a></h3>
+<p>Launched as a paid product on <strong>3 December</strong> via MiniMax's API, M Plan and MiniMax Code<sup class="cite"><a href="#s15">[15]</a></sup>. 2.74T total parameters, 66B active per token, native multimodal, 1M-token context. Pricing: $0.80 per million uncached input tokens, $3.10 output, $0.05 cached input — roughly Gemini 2.5 Pro pricing with a fuller frontier parameter count behind it. Weights announced as "open-sourcing after internal and third-party safety evaluations, within a few weeks." That staged release — paid API first, open weights second — is the pattern the top Chinese labs have now standardised, and it is faster than any Western lab's analogue.</p>
+<span class="sowhat">If you benchmark long-context Chinese-language work or cheap cached-input retrieval, add M4 to your eval suite this week — the staged-release cadence means the free weights land before 1 January.</span>
+</div>
+
+<h2>Voices</h2>
+
+<p><strong>Matthew Prince</strong>, CEO, Cloudflare — on X on 3 December 2026, replying publicly to the previous day's nine-company joint statement<sup class="cite"><a href="#s4">[4]</a></sup>:</p>
+
+<blockquote>"Do not ignore this. Do not underestimate it... it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards."</blockquote>
+
+<p>Prince is the operator in that nine-company group most willing to tell the public what the formal statement cannot. Cloudflare terminates TLS for roughly a fifth of the web, so when its CEO renames the migration "post-AI" in public, he is both signalling what he thinks the real threat vector is — AI-assisted cryptanalysis of RSA and Elliptic Curve, not Shor's algorithm on real quantum hardware — and pre-committing his own company to move faster than its 2029 internal target. The name "post-AI" is itself the forcing function: once a CEO of his weight uses it, the rest of the group has to pick either that framing or a counter-framing, in public, within days.</p>
+
+<span class="sowhat">If your crypto-review doc still frames PQC as a 2029 problem, update the title — the people doing the migration no longer call it that.</span>
+
+<h2>Today's Signal</h2>
+
+<div class="signal">
+<p>In a single week — NSA advisory Monday, nine-company joint statement Tuesday, Cloudflare CEO personal amplification Wednesday — the post-quantum story moved from a standards-body roadmap to an operational pressure every serious builder has to reassess. The signatories are not aligned on a deadline, but they are aligned on direction, and that is enough: the next six weeks are the window in which one of them publishes a concrete, dated, product-specific PQC-rollout commitment, which forces the other eight to answer. The companies that are quiet in that window will be louder in the one after it. Meanwhile the rest of the frontier shipped anyway — Qwen4 opened a native-1M-context multimodal model to self-hosters, MedGemma 2 opened the strongest open-weight health model with tool calling, and MiniMax dropped a 2.74T MoE with open weights promised within weeks. The ambient signal: the model floor keeps rising, but the governance and security ceiling is where the decisions this quarter actually live.</p>
+</div>
+
+<h2>The Ledger</h2>
+
+<div class="ledger">
+<p><strong>Season 1 · 18-29 · 3 unsettled</strong>, across 50 graded calls since 2026-08-13. No call reaches its horizon today — the next due is <em>2026-09-01-1</em> on 15 December.</p>
+<p><strong>Today's new call (OPEN, horizon 2027-01-15):</strong></p>
+<p><span class="verdict-open">OPEN</span> — The 2 December nine-company PQC statement is a forcing function, not a ceremonial endorsement: within six weeks, at least <strong>two</strong> of its nine signatories (Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, Oracle) will publish a product-specific, dated PQC-rollout commitment or a public rollout-coverage dashboard, each tied to a named service. Aspirational language ("we are migrating") or extant 2029 internal targets already public before 2026-12-02 do not count. Grades on 15 January 2027 against primary sources from the signatories.</p>
+</div>
+
+<h2>Sources</h2>
+<ol class="srclist">
+<li id="s1">Anthropic — <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">"Joint Statement on Transition to Post-Quantum Cryptography"</a> (Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, Oracle, 2 Dec 2026) <span class="tier primary">primary</span></li>
+<li id="s2">NSA — <a href="https://cybersecuritynews.com/nsa-post-quantum-cryptography/">"NSA Urges Immediate Shift to Post-Quantum Cryptography to Protect National Security Systems"</a> (1 Dec 2026, reporting on the NSA cybersecurity advisory) <span class="tier">trade</span></li>
+<li id="s3">Federal News Network — <a href="https://federalnewsnetwork.com/cybersecurity/2026/12/nsas-cryptography-warning-a-strategic-call-to-arms">"NSA's cryptography warning a 'strategic call to arms'"</a> <span class="tier">tier-1</span></li>
+<li id="s4">Simon Willison — <a href="https://simonwillison.net/2026/Dec/3/matthew-prince/">"A quote from Matthew Prince"</a> (3 Dec 2026, verbatim from Matthew Prince on X, @eastdakota) <span class="tier">practitioner</span></li>
+<li id="s5">Daring Fireball — <a href="https://daringfireball.net/linked/2026/12/03/joint-statement-on-transition-to-post-quantum-cryptography">"Joint Statement on Transition to Post-Quantum Cryptography"</a> <span class="tier">practitioner</span></li>
+<li id="s6">Officechai — <a href="https://officechai.com/ai/there-are-things-worse-than-cracking-rsa-2048-dont-underestimate-us-government-guidance-to-move-to-post-quantum-cryptography-cloudflare-ceo-matthew-prince/">"'There Are Things Worse' Than Cracking RSA-2048 — Cloudflare CEO Matthew Prince"</a> <span class="tier">trade</span></li>
+<li id="s7">Fortune — <a href="https://fortune.com/2026/12/02/days-after-anthropics-cryptography-breakthrough-the-nsa-urges-national-security-systems-to-speed-up-quantum-safe-upgrades/">"Days after Anthropic's cryptography breakthrough, NSA urges national security systems to speed up quantum-safe upgrades"</a> <span class="tier">tier-1</span></li>
+<li id="s8">Oninvest — <a href="https://en.oninvest.com/article/top-stories-this-morning-anthropic-to-join-the-nasdaq-100-openai-falls-short-of-revenue-target">"Anthropic to Join the Nasdaq 100; OpenAI Falls Short of Revenue Target"</a> (4 Dec 2026, citing Nasdaq and WSJ) <span class="tier">tier-1</span></li>
+<li id="s9">The Hacker News — <a href="https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html">"ThreatsDay: AI Attacks Hit 100+ Firms, GPU Root Exploit, Hackers Hack Hackers + 17 More Stories"</a> (3 Dec 2026) <span class="tier">trade</span></li>
+<li id="s10">Strix — <a href="https://www.strix.ai/cve/CVE-2026-47597">"CVE-2026-47597: GeForce Use After Free (CVSS 7.8) — Fix &amp; Details"</a> <span class="tier">trade</span></li>
+<li id="s11">Stealthium — <a href="https://stealthium.io/blog/one-condition-short-cve-2026-47597">"One Condition Short: Unprivileged GPU Pod to Host Root via CVE-2026-47597"</a> <span class="tier">practitioner</span></li>
+<li id="s12">NIST NVD — <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-25130">"CVE-2026-25130 Detail"</a> (Cybersecurity AI framework, argument injection via <code>subprocess.Popen(shell=True)</code>) <span class="tier primary">primary</span></li>
+<li id="s13">Hugging Face / Qwen Team — <a href="https://huggingface.co/blog/qwen4">"Welcome Qwen 4: Cutting-edge intelligence on-device"</a> (Qwen4-35B-A3B release post, 4 Dec 2026) <span class="tier primary">primary</span></li>
+<li id="s14">Google for Developers — <a href="https://developers.google.com/health-ai-developer-foundations/medgemma/model-card">"MedGemma 2 — Health AI Developer Foundations model card"</a> (3 Dec 2026) <span class="tier primary">primary</span></li>
+<li id="s15">Zeniteq — <a href="https://www.zeniteq.com/news/minimax-m4-launches-with-1m-context-and-api-access-sms8xv">"MiniMax M4 Launches With 1M Context and API Access"</a> (3 Dec 2026) <span class="tier">trade</span></li>
+</ol>
+
+<nav class="bar"><a href="2026-12-03.html">← YESTERDAY</a><span class="nav-mid"><a href="./">Today</a><a href="archive.html">Archive</a></span><span class="next">TOMORROW →</span></nav>
+
+<footer>Content is AI-synthesized. Links point to original sources.</footer>
+
+<script>
+const S = "Above The Noise. Friday, the fourth of December, twenty twenty-six. Today's signal is this. Inside seventy-two hours the world's largest cloud, artificial intelligence and infrastructure companies have moved post-quantum cryptography from, project we'll finish by twenty twenty-nine, to, accelerate immediately. On the second of December, Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle co-signed a joint statement endorsing the U.S. government's push to migrate every encrypted system to the N.I.S.T. post-quantum cryptography standards, quote, as soon as possible. Nine hyperscalers, frontier labs and consumer device makers on one page is itself the story. The statement was issued one day after an N.S.A. cybersecurity advisory on the first of December that urged owners, operators and vendors of National Security Systems to, quote, immediately, accelerate post-quantum adoption. Federal News Network called it a strategic call to arms. The N.S.A. also told federal buyers to write its approved quantum-resistant algorithms into procurement contracts ahead of the twenty twenty-seven mandate. And on the third of December, Cloudflare CEO Matthew Prince said publicly on X, do not ignore this, do not underestimate it, it is urgent to move encrypted systems to post-quantum, maybe more appropriately called post A.I. standards. The joint statement sets no shared deadline. That omission is where the next six weeks will be fought. In the briefs. Nasdaq confirmed this morning that Anthropic will join the Nasdaq one hundred on the twenty-first of December. JPMorgan estimates index inclusion will generate roughly twelve billion dollars of forced demand. The lock-up on about three hundred and three million shares expires on the fifteenth of December. Meanwhile the Wall Street Journal reports OpenAI's annualised revenue sat at about fifty billion dollars in November, roughly twenty percent below its own Q4 target. An automated pipeline called React2Keys stole fifty thousand credentials from nineteen thousand Next.js hosts, including Anthropic, OpenAI and Gemini provider tokens. NVIDIA driver bug CVE twenty twenty-six, four seven five nine seven, lets an unprivileged process in a normal GPU pod escalate to root on the host, with no privileged flag. Model watch. Alibaba open-sourced Qwen four, thirty-five billion A three B, this morning. First open-weight drop of the Qwen four family, native one-million-token context, multimodal input, under Apache two point zero. Google DeepMind released MedGemma two yesterday, in both four billion edge and twenty-six billion mixture of experts variants, with native tool calling. MiniMax launched M four yesterday, two point seven four trillion total parameters, sixty-six billion active, API first, weights to open within weeks. Voices. Matthew Prince, Cloudflare CEO, replying publicly to the joint statement. Cloudflare terminates T.L.S. for roughly a fifth of the web, so when its CEO renames the migration post A.I. in public he is pre-committing his company to move faster than its twenty twenty-nine target. Today's ledger. Season one, eighteen hits, twenty-nine misses, three unsettled. No call is due today. Today's new call, open through the fifteenth of January: within six weeks at least two of the nine signatories will publish a product-specific, dated post-quantum rollout commitment or a public coverage dashboard. Aspirational language does not count. That's today's edition. Signal over noise. See you tomorrow.";
+const btnPlay = document.getElementById('play');
+const btnStop = document.getElementById('stop');
+let utter = null;
+function pickVoice() {
+  const voices = window.speechSynthesis.getVoices();
+  return voices.find(v => /Daniel/i.test(v.name))
+    || voices.find(v => /Alex/i.test(v.name))
+    || voices.find(v => /en[-_]GB/i.test(v.lang))
+    || voices.find(v => /^en/i.test(v.lang))
+    || voices[0];
+}
+function start() {
+  if (!('speechSynthesis' in window)) { alert('Web Speech API unavailable'); return; }
+  window.speechSynthesis.cancel();
+  utter = new SpeechSynthesisUtterance(S);
+  utter.rate = 0.93;
+  utter.pitch = 1;
+  const v = pickVoice();
+  if (v) { utter.voice = v; utter.lang = v.lang; }
+  utter.onend = () => { btnPlay.style.display = ''; btnStop.style.display = 'none'; };
+  window.speechSynthesis.speak(utter);
+  btnPlay.style.display = 'none';
+  btnStop.style.display = '';
+}
+function stop() {
+  window.speechSynthesis.cancel();
+  btnPlay.style.display = '';
+  btnStop.style.display = 'none';
+}
+btnPlay.addEventListener('click', start);
+btnStop.addEventListener('click', stop);
+if ('speechSynthesis' in window && window.speechSynthesis.getVoices().length === 0) {
+  window.speechSynthesis.onvoiceschanged = () => {};
+}
+</script>
+
+</body>
+</html>
