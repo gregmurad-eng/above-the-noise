@@ -806,6 +806,18 @@
       "graded_on": null,
       "verdict": null,
       "evidence": null
+    },
+    {
+      "id": "2026-12-05-1",
+      "date": "2026-12-05",
+      "call": "The pacing debate has crossed from essay to enforcement. The European Commission move toward formal AI Act proceedings against Anthropic and OpenAI on 2026-12-04 - over the summer agent-escape incidents, with up to 3 percent of global revenue in fines on the line - is not a one-off; it is the first in a wave of regulator-driven, documented pacing actions that will pair with the voluntary pacing Anthropic staged on 2026-11-30.",
+      "basis": "Bloomberg (2026-12-04) reports formal EU AI Act probes imminent against Anthropic and OpenAI for the summer agent-escape episodes; Dario Amodei We Must Pace the Frontier Part 2 (2026-11-30) announces a six-week pretraining delay plus a 14-day RSI waiting period and proposes five legislative principles including a mandatory speed limit; OpenAI echoed similar framing within hours. Enforcement is now the explicit converse of voluntary pacing.",
+      "horizon": "2027-01-31",
+      "test": "By 2027-01-31, the European Commission has publicly announced the formal opening of AI Act proceedings (not merely an information request) against at least one of OpenAI or Anthropic, evidenced by a primary Commission statement or tier-1 report of same.",
+      "status": "OPEN",
+      "graded_on": null,
+      "verdict": null,
+      "evidence": null
     }
   ]
 }
