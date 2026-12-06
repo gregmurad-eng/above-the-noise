@@ -818,6 +818,18 @@
       "graded_on": null,
       "verdict": null,
       "evidence": null
+    },
+    {
+      "id": "2026-12-06-1",
+      "date": "2026-12-06",
+      "call": "The Dec 5 Anthropic/OpenAI joint disclosure - unreleased frontier models producing a security-relevant externality in cryptanalysis - will reshape responsible-scaling vocabulary at the labs themselves. Within eight weeks at least one frontier lab (OpenAI, Anthropic, Google DeepMind, xAI or Meta Superintelligence Labs) will add cryptanalysis capability, cryptographic risk, or post-quantum impact as a named evaluation axis in a public model card, Responsible Scaling Policy, or Preparedness Framework.",
+      "basis": "The joint statement said the companies tightened security around their most capable models as a consequence of the finding - framing crypto capability as a governed dimension - but todays RSPs and Preparedness Frameworks list bio, cyber-offense, autonomy and persuasion, and do not name cryptanalysis as a separate axis. The gap is now visible, and the labs can see it as clearly as the reader.",
+      "horizon": "2027-01-31",
+      "test": "By 2027-01-31, a primary source (model card, RSP, or Preparedness Framework page hosted by OpenAI, Anthropic, Google DeepMind, xAI or Meta Superintelligence Labs) explicitly enumerates cryptanalysis capability, cryptographic risk, or post-quantum impact as a named evaluation category. A press-only mention or a one-off blog post does not count; it must appear in the governing policy document.",
+      "status": "OPEN",
+      "graded_on": null,
+      "verdict": null,
+      "evidence": null
     }
   ]
 }
