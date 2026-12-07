@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Above The Noise &middot; 7 December 2026</title>
+<style>
+  :root {
+    --bg:#0d0a06;
+    --fg:#e0d4b8;
+    --accent:#c9a84c;
+    --muted:#8a7f63;
+    --rule:rgba(201,168,76,0.18);
+    --miss:#c47878;
+  }
+  * { box-sizing:border-box; }
+  html, body { overflow-x:hidden; max-width:100%; }
+  body {
+    background:var(--bg);
+    color:var(--fg);
+    font-family:Georgia, 'Times New Roman', serif;
+    margin:0;
+    line-height:1.65;
+    font-size:17px;
+  }
+  .wrap { max-width:680px; margin:0 auto; padding:28px 22px 72px; }
+
+  /* Nav bar */
+  nav.bar {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 14px;
+    align-items:center;
+    padding:10px 0;
+    border-bottom:1px solid var(--rule);
+    margin-bottom:26px;
+    font-size:15px;
+  }
+  nav.bar a, nav.bar .next {
+    white-space:nowrap;
+    padding:12px 6px;
+    margin:-6px -2px;
+    text-decoration:none;
+    display:inline-block;
+    min-height:44px;
+    line-height:20px;
+  }
+  nav.bar a { color:var(--accent); }
+  nav.bar a:hover { text-decoration:underline; }
+  nav.bar .next { color:var(--muted); }
+  nav.bar .nav-mid { display:inline-flex; gap:0; }
+  nav.bar .nav-mid a { margin:-6px 9px; color:var(--accent); }
+
+  /* Masthead */
+  h1 {
+    color:var(--accent);
+    font-weight:normal;
+    letter-spacing:1px;
+    font-size:38px;
+    margin:0 0 4px;
+  }
+  .tagline {
+    color:var(--muted);
+    font-style:italic;
+    font-size:15px;
+    margin-bottom:2px;
+  }
+  .dateline {
+    color:var(--muted);
+    font-size:14px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:28px;
+  }
+
+  /* Player */
+  .player {
+    border:1px solid var(--rule);
+    padding:14px 16px;
+    margin:22px 0 32px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .player button {
+    background:transparent;
+    border:1px solid var(--accent);
+    color:var(--accent);
+    padding:10px 18px;
+    font-family:Georgia, serif;
+    font-size:15px;
+    cursor:pointer;
+    min-height:44px;
+    letter-spacing:0.5px;
+  }
+  .player button:hover { background:rgba(201,168,76,0.08); }
+  .player .pstat { color:var(--muted); font-size:14px; font-style:italic; }
+
+  /* Headings */
+  h2 {
+    color:var(--accent);
+    font-weight:normal;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    font-size:15px;
+    margin:38px 0 14px;
+    padding-bottom:6px;
+    border-bottom:1px solid var(--rule);
+  }
+  h3 {
+    color:var(--fg);
+    font-weight:normal;
+    font-size:22px;
+    margin:18px 0 8px;
+    line-height:1.3;
+  }
+  h3 a { color:var(--fg); text-decoration:none; border-bottom:1px solid var(--rule); }
+  h3 a:hover { color:var(--accent); border-color:var(--accent); }
+  .item-source { color:var(--muted); font-size:14px; font-style:italic; margin-top:-4px; margin-bottom:6px; }
+
+  p { margin:10px 0 14px; }
+  a { color:var(--accent); }
+  a:hover { text-decoration:underline; }
+  blockquote {
+    border-left:2px solid var(--accent);
+    margin:14px 0;
+    padding:4px 0 4px 16px;
+    font-style:italic;
+    color:var(--fg);
+    font-size:17px;
+  }
+  .sowhat {
+    display:block;
+    color:var(--accent);
+    font-style:italic;
+    margin:6px 0 24px;
+    padding-left:14px;
+    border-left:2px solid var(--accent);
+    font-size:16px;
+  }
+  .sowhat::before { content:"So what: "; font-weight:bold; font-style:normal; }
+
+  /* Citation links */
+  sup.cite { font-size:0.75em; line-height:0; }
+  sup.cite a {
+    text-decoration:none;
+    padding:8px 4px;
+    margin:-8px -4px;
+    display:inline-block;
+    min-height:44px;
+    min-width:20px;
+    line-height:14px;
+  }
+
+  /* Signal callout */
+  .signal {
+    border:1px solid var(--accent);
+    background:rgba(201,168,76,0.04);
+    padding:18px 20px;
+    margin:28px 0;
+  }
+  .signal h2 { margin-top:0; border-bottom:none; }
+
+  /* Ledger */
+  .ledger-record {
+    font-size:18px;
+    color:var(--fg);
+    margin:12px 0 6px;
+    letter-spacing:0.5px;
+  }
+  .ledger-item {
+    border-top:1px solid var(--rule);
+    padding:14px 0;
+  }
+  .verdict {
+    display:inline-block;
+    font-size:14px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    font-weight:bold;
+    padding:4px 10px;
+    margin-right:10px;
+  }
+  .verdict.open { color:var(--muted); border:1px solid var(--muted); }
+  .verdict.hit { color:var(--accent); border:1px solid var(--accent); }
+  .verdict.miss { color:var(--miss); border:1px solid var(--miss); }
+  .verdict.unsettled { color:var(--muted); border:1px solid var(--muted); font-style:italic; }
+
+  /* Sources */
+  ol.sources { padding-left:22px; font-size:15px; }
+  ol.sources li { padding:6px 0; color:var(--muted); line-height:1.5; }
+  ol.sources li a { color:var(--accent); word-break:break-word; }
+  ol.sources .tier {
+    font-size:12px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-left:4px;
+    font-style:italic;
+  }
+
+  footer {
+    margin-top:46px;
+    padding-top:18px;
+    border-top:1px solid var(--rule);
+    color:var(--muted);
+    font-size:14px;
+    font-style:italic;
+    text-align:center;
+  }
+
+  /* Mobile */
+  @media (max-width: 480px) {
+    body { font-size:16px; }
+    .wrap { padding:22px 16px 60px; }
+    h1 { font-size:30px; }
+    h3 { font-size:19px; }
+    nav.bar { font-size:15px; gap:8px 10px; }
+    nav.bar .nav-mid a { margin:-6px 7px; }
+    blockquote { font-size:16px; }
+    .sowhat { font-size:15px; }
+    .player button { font-size:15px; }
+    ol.sources { font-size:15px; }
+    ol.sources .tier { font-size:12px; }
+    .item-source { font-size:14px; }
+    .ledger-record { font-size:17px; }
+  }
+  @media (max-width: 380px) {
+    nav.bar .yest-full { display:none; }
+    nav.bar .yest-short { display:inline; }
+  }
+  nav.bar .yest-short { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="bar">
+  <a href="2026-12-06.html"><span class="yest-full">&larr; YESTERDAY</span><span class="yest-short">&larr;</span></a>
+  <span class="nav-mid">
+    <a href="./">Today</a>
+    <a href="archive.html">Archive</a>
+  </span>
+  <span class="next">TOMORROW &rarr;</span>
+</nav>
+
+<h1>Above The Noise</h1>
+<div class="tagline">AI &amp; Tech &middot; Signal over noise</div>
+<div class="dateline">Monday, 7 December 2026</div>
+
+<div class="player">
+  <button id="playBtn" onclick="togglePlay()">&#9654; Listen (about 4 min)</button>
+  <span class="pstat" id="pstat">Audio brief &middot; about four minutes</span>
+</div>
+
+<h2>Lead Story</h2>
+<h3><a href="https://mistral.ai/news/mistral-vibe-2-0/">Europe's largest model lab rebuilt its consumer product as a coding agent</a></h3>
+<p class="item-source">&mdash; Mistral AI (primary) &middot; VentureBeat (tier 1)</p>
+
+<p>On Friday 5 December, Mistral launched Vibe, a rebuild of its Le Chat assistant into a coding agent aimed at large codebases &mdash; terminal CLI, VS Code, JetBrains and Zed via the Agent Client Protocol, web sessions in a managed cloud sandbox, and asynchronous agents that write, test, and open pull requests on their own<sup class="cite"><a href="#s1">[1]</a></sup>. The CLI is open source under Apache 2.0, the agent runs on Mistral Large 4, and the headline tiers are $14.99 per month Pro and $24.99 per user Team<sup class="cite"><a href="#s1">[1]</a></sup>. The product page surfaced on Hacker News the same day and collected 263 points and 97 comments<sup class="cite"><a href="#s2">[2]</a></sup>, enough to confirm Mistral is now being read primarily as a developer-tool vendor, not a chatbot vendor.</p>
+
+<p>VentureBeat characterised the move as Europe's largest model lab going directly after GitHub Copilot<sup class="cite"><a href="#s2">[2]</a></sup>. That framing understates it. Vibe is priced below Claude Code's and Cursor's paid tiers, bundles remote agents and local CLI under one subscription, works through the Agent Client Protocol rather than inventing a new plugin surface, and ships a VS Code extension on day one &mdash; the four features that have taken US competitors a year of iteration to assemble in any one place.</p>
+
+<p>Two things worth reading carefully. First, Mistral is not pivoting away from the API business &mdash; it is ensuring the API has a flagship consumer product sitting on top of it in the one vertical where enterprise spend is unambiguous and growing. Second, the European positioning finally has a sharp edge: a sovereign-AI pitch built around a developer tool stack rather than a general-purpose chat UI. The AI Act backdrop stops being pure friction when Mistral can tell a European CTO that their coding agent is running on European infrastructure, under European law, with weights they can self-host.</p>
+
+<span class="sowhat">If you are shipping a coding-agent product or paying for one, the Dec 5 launch moves your 2027 vendor comparison from Claude Code vs Cursor to Claude Code vs Cursor vs Vibe &mdash; evaluate Vibe on your actual repo this quarter, because your incumbent's price and feature set are about to move.</span>
+
+<h2>The Briefs</h2>
+
+<h3><a href="https://abcnews.com/Technology/wireStory/king-charles-iii-tech-leaders-unveil-principles-head-138661350">Dumfries House Principles sign six frontier labs to 10 voluntary AI rules</a></h3>
+<p class="item-source">&mdash; ABC News (tier 1) &middot; US News (tier 1)</p>
+<p>At a 4 December Buckingham Palace reception, King Charles III launched the Dumfries House Principles on AI, drafted after a September summit in Scotland and now signed by Google DeepMind, OpenAI, Anthropic, Microsoft, Amazon, and Nvidia<sup class="cite"><a href="#s3">[3]</a></sup><sup class="cite"><a href="#s4">[4]</a></sup>. The 10 principles are non-binding and cover prudence at the frontier, human accountability, environmental impact, and fair sharing of AI benefits<sup class="cite"><a href="#s4">[4]</a></sup>.</p>
+<span class="sowhat">Add "signatory to Dumfries House" to your 2027 RFP template alongside AI Act readiness &mdash; in European procurement, voluntary codes that six labs signed in public become implicit floors on due diligence.</span>
+
+<h3><a href="https://www.anthropic.com/news/ipo-close">Anthropic closes its IPO with full greenshoe</a></h3>
+<p class="item-source">&mdash; Anthropic (primary)</p>
+<p>On 6 December, Anthropic announced the closing of its initial public offering, including full exercise by underwriters of their option to purchase additional shares<sup class="cite"><a href="#s5">[5]</a></sup>. The IPO priced on 18 November at $83.00 per share and traded on Nasdaq from 19 November; the total offering was 1.127 billion Class A shares, raising roughly $93.5 billion in gross proceeds with about $91.6 billion to the company<sup class="cite"><a href="#s5">[5]</a></sup>. The greenshoe exercise means the underwriters consumed the entire overallotment option, which is the market saying it wants more shares than the base offering supplied.</p>
+<span class="sowhat">Anthropic now has public-company disclosure obligations through 2027, which means your model-card and safety-evaluation reads will have an audited financial counterpart &mdash; use the 10-Ks as capex evidence when you brief your board on frontier-lab sustainability.</span>
+
+<h3><a href="https://finance.yahoo.com/markets/stocks/article/teslas-optimus-v3-robot-is-8-months-late-and-musk-still-isnt-saying-when-well-see-it-170918981.html">Musk tells Tesla shareholders Optimus could be 80% of revenue by late 2027</a></h3>
+<p class="item-source">&mdash; Yahoo Finance (tier 2)</p>
+<p>At Tesla's 3 December shareholder meeting, Elon Musk said the company has started an Optimus pilot line in Fremont with the physical capacity for one million units per year, but does not expect customer deliveries before late 2027<sup class="cite"><a href="#s6">[6]</a></sup>. The headline number was a claim that humanoid robots could eventually generate roughly 80% of Tesla revenue, relegating cars to a sliver of the business<sup class="cite"><a href="#s6">[6]</a></sup>. The V3 robot reveal is now at least eight months late, with no new reveal date given<sup class="cite"><a href="#s6">[6]</a></sup>.</p>
+<span class="sowhat">For humanoid-robot integration planning, treat late-2027 as a floor, not a plan date &mdash; Tesla shipping-schedule slippage has been the single most reliable signal in the sector for a decade, so size 2028 pilots and keep 2027 pilots contingent on a reveal that has not happened yet.</span>
+
+<h3><a href="https://unite.ai/amodei-backs-verifiable-global-ai-pause-rejects-going-alone">Amodei backs a verifiable global AI pause, rejects going alone</a></h3>
+<p class="item-source">&mdash; Unite.AI (trade)</p>
+<p>In a 7 December post on X, Anthropic CEO Dario Amodei said neither Anthropic nor the US AI industry should pause frontier development unilaterally, while supporting a truly global, verifiable pause that includes China<sup class="cite"><a href="#s7">[7]</a></sup>. He described the chances of establishing and sustaining such a pause as very low, making a decentralised slowdown his more realistic path to additional safety work<sup class="cite"><a href="#s7">[7]</a></sup>. Read against his 30 November "Pacing the Frontier, Part 2" essay &mdash; the one that announced a six-week pretraining delay &mdash; today's post is the harder part of the same position: Anthropic will pace itself, and will not pretend the ask of its competitors is the same ask.</p>
+<span class="sowhat">If your agent architecture assumes monotonic frontier-model improvement every quarter through 2027, add one scenario that assumes Anthropic (specifically) ships a slower cadence &mdash; because pacing is now a stated company policy from its CEO, not a rumour from an essay.</span>
+
+<h2>Model Watch</h2>
+
+<h3><a href="https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language">Amazon Chronos-3 &mdash; text-steerable time-series forecasting, 25M to 1.5B, Apache 2.0</a></h3>
+<p class="item-source">&mdash; Amazon Science (primary) &middot; released 4 Dec 2026</p>
+<p>Chronos-3 is a family of five open-weight time-series foundation models from Amazon Science, shipped under Apache 2.0, with up to 32,768 steps of context (vs 8,192 in Chronos-2) and 103 quantile levels (vs 21)<sup class="cite"><a href="#s8">[8]</a></sup>. The headline feature is natural-language steering: a text encoder turns plain-English notes ("Black Friday", "store closed for renovation", "new SKU launch") into prefix tokens that condition the forecast<sup class="cite"><a href="#s8">[8]</a></sup>. On Amazon's fev-text benchmark, text context cuts forecast error by about 30% on average, and by 79% in a specific event-simulation case<sup class="cite"><a href="#s8">[8]</a></sup>. Chronos-3 Large ranks first on fev-bench, GIFT-Eval, and TIME; Chronos-3 Base beats Chronos-2 on 90% of tasks<sup class="cite"><a href="#s8">[8]</a></sup>.</p>
+
+<h3><a href="https://allenai.org/blog/molmo3">Ai2 Molmo 3 &mdash; open 4B/8B vision-language models with 3D grounding</a></h3>
+<p class="item-source">&mdash; Allen Institute for AI (primary) &middot; released 3 Dec 2026</p>
+<p>Molmo 3 adds native 3D understanding and grounding to an open vision-language model: metric depth, surface normals, multi-view point matching, motion directions, and 3D bounding boxes, on top of Molmo 2's image, video and multi-image abilities<sup class="cite"><a href="#s9">[9]</a></sup>. Weights, training code, training data, evaluation benchmarks, and a vLLM implementation ship together; the 8B model runs on a single 24 GB GPU<sup class="cite"><a href="#s9">[9]</a></sup>. On Depth-Eval, Molmo 3 8B scores 83.0 against 62.0 for Gemini 4 Argon, the best of the API-only comparators<sup class="cite"><a href="#s9">[9]</a></sup>. Training spanned 22.32 million examples across 11 new datasets Ai2 built for depth, surface normals, multi-view points, and instruction grounding<sup class="cite"><a href="#s9">[9]</a></sup>.</p>
+
+<h3><a href="https://openeurollm.eu/blog/prelude-announcement">OpenEuroLLM Prelude 9B &mdash; first open base model from the European consortium</a></h3>
+<p class="item-source">&mdash; OpenEuroLLM (primary)</p>
+<p>Prelude 9B is a 9B-parameter text-only base model from the OpenEuroLLM consortium, trained on 10 trillion tokens on the Leonardo supercomputer (CINECA, Italy) with 1,024 GPUs<sup class="cite"><a href="#s10">[10]</a></sup>. Architecture follows Qwen 3 closely (36 layers, dense decoder-only, untied embeddings, RoPE, WSD schedule), with a 256k SentencePiece BPE tokenizer trained for European languages &mdash; data spans 35 languages, mixed 80% English / math / code and 20% other European languages<sup class="cite"><a href="#s10">[10]</a></sup>. Fully open under Apache 2.0 including training data, configuration, code, W&amp;B logs, and pre/post-annealing checkpoints; a post-trained version follows in weeks<sup class="cite"><a href="#s10">[10]</a></sup>.</p>
+
+<span class="sowhat">The week's open-weight drops point the same way &mdash; vertical (Chronos-3 for forecasting, Molmo 3 for 3D) and sovereign (Prelude 9B as EU-trained) &mdash; so if your 2027 model-selection doc still has one row for "the best open model", split it into forecasting, vision, and foundation, and pick per-row rather than per-vendor.</span>
+
+<h2>Voices</h2>
+
+<p><strong>Demis Hassabis</strong> &mdash; chair and co-founder of Google DeepMind &mdash; at the 4 December Buckingham Palace reception where King Charles III unveiled the Dumfries House Principles<sup class="cite"><a href="#s11">[11]</a></sup>:</p>
+<blockquote>&ldquo;AI could be the ultimate tool for accelerating scientific discovery.&rdquo;</blockquote>
+<p>Attached to that line was the technical ask Hassabis actually wanted the room to carry home. He argued against what he called &ldquo;closed-loop RSI&rdquo; &mdash; recursive self-improvement in which an AI rebuilds itself without human checks between generations &mdash; and said each new version should be rigorously tested before being used to design the next one<sup class="cite"><a href="#s11">[11]</a></sup><sup class="cite"><a href="#s12">[12]</a></sup>. He also called for an order-of-magnitude increase in resources for safety research<sup class="cite"><a href="#s12">[12]</a></sup>. It is the cleanest formulation yet of the principle sitting underneath this week's pacing-and-governance news: the thing to delay is not model scale, it is the loop in which models supervise their own improvement. For builders, this is the first time a frontier-lab head has named the RSI loop as the specific constraint rather than gesturing at "alignment" or "safety" in the abstract &mdash; and he named it standing next to the founder-CEOs who signed the principles with him.</p>
+<span class="sowhat">If your agent architecture includes any step where one model trains, fine-tunes, or writes the next model's prompts, data, or evals without a human in that loop, write that down explicitly in your architecture doc this quarter &mdash; it is now the specific thing the field's most careful lab head is asking you not to automate.</span>
+
+<div class="signal">
+<h2>Today's Signal</h2>
+<p>The frontier-lab product strategy for 2027 is starting to show its shape, and it is not a horizontal chatbot. In three days: Europe's largest model lab rebuilt its consumer product as a coding agent priced under Claude Code and Cursor; Amazon shipped a specialist open-weight foundation model for forecasting that beats general LLMs on time-series error at a fraction of the cost; Ai2 shipped an open vision-language model for 3D geometry that beats API-only frontiers on depth; and OpenEuroLLM shipped a fully open, EU-trained 9B base. The bet is converging on vertical, specialist, open-weight &mdash; or developer-tool vertical wrapped around a flagship frontier model. The era in which "frontier lab" meant "general chat assistant with an API" ends here. The money in 2027 goes to whoever owns the domain-specific product stack on top of the models, not the models themselves.</p>
+</div>
+
+<h2>The Ledger</h2>
+
+<p class="ledger-record">Season 1 &middot; 18&ndash;29 &middot; 3 unsettled &middot; 70 calls logged &middot; started 2026-08-13</p>
+
+<p style="color:var(--muted); font-style:italic;">No calls due for grading today &mdash; earliest open horizon is 10 December (2026-11-12-1, four-weeks test on Anthropic's November hyperscaler partnerships).</p>
+
+<div class="ledger-item">
+<p><span class="verdict open">New &middot; Open</span> &nbsp; <strong>Call 2026-12-07-1</strong> &mdash; horizon <strong>2027-01-18</strong></p>
+<p>Mistral's 5 December rebuild of Le Chat into Vibe &mdash; Europe's largest model lab repositioning its consumer assistant as a coding agent for large codebases, priced at $14.99/mo Pro with a fully Apache-2.0 CLI running on Mistral Large 4 &mdash; is the first signal that 2027 frontier-lab go-to-market is agent-first and vertical-first, not horizontal-chatbot.</p>
+<p><em>Test:</em> By 2027-01-18, at least one US-headquartered frontier-lab coding product among Claude Code (Anthropic), Codex (OpenAI), Gemini Code Assist (Google), or Cursor publicly adjusts its pricing, free tier, or EU availability in a way plausibly responsive to Vibe's Dec 5 launch &mdash; evidenced by that company's own announcement page or a tier-1 (Reuters, Bloomberg, FT, WSJ) report that names Vibe. A silent price cut without naming Vibe or Europe counts if the adjustment lands within the window and matches Vibe's $14.99/mo tier.</p>
+</div>
+
+<h2>Sources</h2>
+<ol class="sources">
+<li id="s1">Mistral AI &mdash; &ldquo;Terminally online Mistral Vibe&rdquo; (product/news page) &middot; <span class="tier">primary</span> &middot; <a href="https://mistral.ai/news/mistral-vibe-2-0/">mistral.ai/news/mistral-vibe-2-0</a></li>
+<li id="s2">VentureBeat &mdash; &ldquo;A European AI challenger goes after GitHub Copilot: Mistral launches Vibe 2.0&rdquo; &middot; <span class="tier">tier-1</span> &middot; <a href="https://venturebeat.com/technology/a-european-ai-challenger-goes-after-github-copilot-mistral-launches-vibe-2-0">venturebeat.com</a></li>
+<li id="s3">ABC News &mdash; &ldquo;King Charles III and tech leaders unveil principles to head off 'existential risks' of AI&rdquo; &middot; <span class="tier">tier-1</span> &middot; <a href="https://abcnews.com/Technology/wireStory/king-charles-iii-tech-leaders-unveil-principles-head-138661350">abcnews.com</a></li>
+<li id="s4">US News &amp; World Report &mdash; &ldquo;King Charles and Tech Giants Set Out Principles for Human-Centred AI&rdquo; &middot; <span class="tier">tier-1</span> &middot; <a href="https://www.usnews.com/news/world/articles/2026-12-04/king-charles-and-tech-giants-set-out-principles-for-human-centred-ai">usnews.com</a></li>
+<li id="s5">Anthropic &mdash; &ldquo;Anthropic announces closing of initial public offering&rdquo; &middot; <span class="tier">primary</span> &middot; <a href="https://www.anthropic.com/news/ipo-close">anthropic.com/news/ipo-close</a></li>
+<li id="s6">Yahoo Finance &mdash; &ldquo;Tesla's Optimus V3 robot is 8 months late, and Musk still isn't saying when we'll see it&rdquo; &middot; <span class="tier">tier-2</span> &middot; <a href="https://finance.yahoo.com/markets/stocks/article/teslas-optimus-v3-robot-is-8-months-late-and-musk-still-isnt-saying-when-well-see-it-170918981.html">finance.yahoo.com</a></li>
+<li id="s7">Unite.AI &mdash; &ldquo;Amodei Backs Verifiable Global AI Pause, Rejects Going Alone&rdquo; &middot; <span class="tier">trade</span> &middot; <a href="https://unite.ai/amodei-backs-verifiable-global-ai-pause-rejects-going-alone">unite.ai</a></li>
+<li id="s8">Amazon Science &mdash; &ldquo;Introducing Chronos-3: Steering forecasts with natural language&rdquo; &middot; <span class="tier">primary</span> &middot; <a href="https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language">amazon.science</a></li>
+<li id="s9">Allen Institute for AI &mdash; Molmo 3 release &middot; <span class="tier">primary</span> &middot; <a href="https://allenai.org/blog/molmo3">allenai.org/blog/molmo3</a></li>
+<li id="s10">OpenEuroLLM &mdash; &ldquo;Prelude 9B: the first open model from OpenEuroLLM&rdquo; &middot; <span class="tier">primary</span> &middot; <a href="https://openeurollm.eu/blog/prelude-announcement">openeurollm.eu</a></li>
+<li id="s11">ABC News / Reuters wire &mdash; coverage of Hassabis remarks at Buckingham Palace, 4 Dec 2026 &middot; <span class="tier">tier-1</span> &middot; <a href="https://abcnews.com/Technology/wireStory/king-charles-iii-tech-leaders-unveil-principles-head-138661350">abcnews.com</a></li>
+<li id="s12">The National (UAE) &mdash; &ldquo;King Charles leads push against 'misuse' of AI technology&rdquo; &middot; <span class="tier">tier-2</span> &middot; <a href="https://www.thenationalnews.com/news/uk/2026/12/04/king-charles-leads-push-against-misuse-of-ai-technology/">thenationalnews.com</a></li>
+</ol>
+
+<footer>
+Content is AI-synthesized. Links point to original sources.
+</footer>
+
+</div>
+
+<script>
+const S = "Above The Noise. Monday, the seventh of December, twenty twenty-six. Today's lead story. On Friday, December fifth, Mistral launched Vibe, a rebuild of its Le Chat assistant into a coding agent aimed at large codebases. Vibe runs as a terminal CLI, inside VS Code, JetBrains, and Zed through the Agent Client Protocol, as web sessions in a managed cloud sandbox, and as asynchronous agents that write and test code and open pull requests on their own. The CLI is open source under Apache two, the agent runs on Mistral Large four, and the pricing is fourteen ninety-nine per month Pro and twenty-four ninety-nine per user Team. The product page topped Hacker News the day it dropped with two hundred sixty-three points. VentureBeat read this as Europe's largest model lab going directly after GitHub Copilot. That understates it. Vibe is priced below Claude Code and Cursor's paid tiers, bundles remote agents and local CLI under one subscription, works through the open Agent Client Protocol rather than inventing a new plugin surface, and ships a VS Code extension on day one. For builders, the Dec fifth launch moves your twenty twenty-seven coding-agent vendor comparison from Claude Code versus Cursor to Claude Code versus Cursor versus Vibe. Evaluate it on your actual repo this quarter, because your incumbent's price and feature set are about to move. In the briefs. On December fourth, King Charles the third unveiled the Dumfries House Principles on AI at Buckingham Palace, ten voluntary rules signed by Google DeepMind, OpenAI, Anthropic, Microsoft, Amazon, and Nvidia. On December sixth, Anthropic announced the closing of its IPO with the full greenshoe exercised, totalling about ninety-three and a half billion dollars in gross proceeds. At Tesla's December third shareholder meeting, Elon Musk said humanoid robots could eventually generate roughly eighty percent of Tesla revenue, with Optimus customer deliveries not before late twenty twenty-seven. And in a December seventh post on X, Dario Amodei said Anthropic and the US AI industry should not pause frontier development unilaterally, while supporting a truly global, verifiable pause that includes China. Model watch. Amazon Science released Chronos-3 on December fourth, a family of five open-weight time-series foundation models from twenty-five million to one point five billion parameters, Apache two, with text steering that cuts forecast error by about thirty percent on average. The Allen Institute released Molmo three on December third, open vision-language models at four and eight billion parameters with native 3D grounding, metric depth, surface normals, and 3D bounding boxes, Apache two. And OpenEuroLLM released Prelude 9B, the first open base model from the European consortium, trained on ten trillion tokens on the Leonardo supercomputer in Italy, 35 languages, fully open including data and code. Voices today. Demis Hassabis, chair and co-founder of Google DeepMind, at Buckingham Palace on December fourth: quote, A I could be the ultimate tool for accelerating scientific discovery, end quote. Attached to that line was the technical ask he actually wanted the room to carry home. He argued against what he called closed-loop R S I, where an A I rebuilds itself without human checks between generations, and said each new version should be rigorously tested before being used to design the next one. It is the first time a frontier-lab head has named the R S I loop as the specific constraint rather than gesturing at alignment in the abstract. For builders, if your agent architecture includes any step where one model trains, fine-tunes, or writes the next model's prompts, data, or evaluations without a human in that loop, write it down explicitly in your architecture doc this quarter. It is now the specific thing the field's most careful lab head is asking you not to automate. Today's signal. The frontier-lab product strategy for twenty twenty-seven is starting to show its shape, and it is not a horizontal chatbot. In three days, Europe's largest model lab rebuilt its consumer product as a coding agent priced under Claude Code and Cursor. Amazon shipped a specialist open-weight model for forecasting. Ai two shipped an open model for 3D geometry. OpenEuroLLM shipped an EU-trained 9 B base. The bet is converging on vertical, specialist, open-weight. The era in which frontier lab meant general chat assistant with an API ends here. The money in twenty twenty-seven goes to whoever owns the domain-specific product stack on top of the models. Ledger. Season one, eighteen and twenty-nine, with three unsettled. Seventy calls logged. No calls graded today. New open call, horizon January eighteenth: at least one US-headquartered frontier-lab coding product among Claude Code, Codex, Gemini Code Assist, or Cursor publicly adjusts its pricing, free tier, or E U availability in a way plausibly responsive to Vibe's December fifth launch. That's Above The Noise for December seventh. Signal over noise. See you tomorrow.";
+
+let utter = null;
+let playing = false;
+
+function pickVoice() {
+  const voices = window.speechSynthesis.getVoices();
+  return voices.find(v => /Daniel/i.test(v.name))
+    || voices.find(v => /Alex/i.test(v.name))
+    || voices.find(v => /en[-_]GB/i.test(v.lang))
+    || voices.find(v => /^en/i.test(v.lang))
+    || voices[0];
+}
+
+function togglePlay() {
+  const btn = document.getElementById('playBtn');
+  const stat = document.getElementById('pstat');
+  if (!('speechSynthesis' in window)) {
+    alert('Web Speech API not available in this browser.');
+    return;
+  }
+  if (playing) {
+    window.speechSynthesis.cancel();
+    playing = false;
+    btn.textContent = '▶ Listen (about 4 min)';
+    stat.textContent = 'Audio brief · about four minutes';
+    return;
+  }
+  const doSpeak = () => {
+    utter = new SpeechSynthesisUtterance(S);
+    utter.rate = 0.93;
+    const v = pickVoice();
+    if (v) utter.voice = v;
+    utter.onend = () => { playing = false; btn.textContent = '▶ Listen (about 4 min)'; stat.textContent = 'Finished.'; };
+    utter.onerror = () => { playing = false; btn.textContent = '▶ Listen (about 4 min)'; stat.textContent = 'Playback error.'; };
+    window.speechSynthesis.speak(utter);
+    playing = true;
+    btn.textContent = '■ Stop';
+    stat.textContent = 'Playing …';
+  };
+  if (window.speechSynthesis.getVoices().length === 0) {
+    window.speechSynthesis.onvoiceschanged = doSpeak;
+    window.speechSynthesis.getVoices();
+  } else {
+    doSpeak();
+  }
+}
+</script>
+
+</body>
+</html>
