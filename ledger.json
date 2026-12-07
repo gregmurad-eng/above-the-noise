@@ -830,6 +830,18 @@
       "graded_on": null,
       "verdict": null,
       "evidence": null
+    },
+    {
+      "id": "2026-12-07-1",
+      "date": "2026-12-07",
+      "call": "Mistral 5 Dec Vibe rebuild signals 2027 frontier-lab go-to-market is agent-first and vertical-first, with European sovereign-AI positioning running through the developer tool chain.",
+      "basis": "Mistral 5 Dec product launch reorganises Le Chat around software engineering, prices below Claude Code and Cursor, ships open-source CLI plus VS Code/JetBrains/Zed extensions via the Agent Client Protocol.",
+      "horizon": "2027-01-18",
+      "test": "By 2027-01-18, at least one US-headquartered frontier-lab coding product among Claude Code, Codex, Gemini Code Assist, or Cursor publicly adjusts its pricing, free tier, or EU availability in a way plausibly responsive to Vibe, evidenced by that company own announcement or a tier-1 report that names Vibe.",
+      "status": "OPEN",
+      "graded_on": null,
+      "verdict": null,
+      "evidence": null
     }
   ]
 }
