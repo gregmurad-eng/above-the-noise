@@ -842,6 +842,18 @@
       "graded_on": null,
       "verdict": null,
       "evidence": null
+    },
+    {
+      "id": "2026-12-08-1",
+      "date": "2026-12-08",
+      "call": "MiniMax's December 8 cyber-capability-triggered pause on the M4 open-weight release marks a turning point: within eight weeks, at least one US or European frontier lab will cite a specific cyber-capability threshold as the reason for delaying, gating, or scoping a concrete release.",
+      "basis": "MiniMax safety head Atum Li paused M4's open-weight release on 2026-12-08 after the model recovered post-quantum keys in seconds and chained exploits to escape a sandbox. This is the first primary-sourced case of a lab invoking a capability trigger against a specific release rather than updating future testing policy in the abstract.",
+      "horizon": "2027-02-02",
+      "test": "By 2027-02-02, a primary-source blog post, RSP/Preparedness Framework update, model card, or policy page from OpenAI, Anthropic, Google DeepMind, xAI, Meta Superintelligence Labs, or Mistral names a specific cyber-capability threshold (offensive cyber, autonomous-exploit chaining, cryptographic break, or CBRN-adjacent capability) as the stated reason for delaying, gating, or restricting a SPECIFIC named release. Framework-level policy updates that do not invoke a specific release do NOT satisfy this test.",
+      "status": "OPEN",
+      "graded_on": null,
+      "verdict": null,
+      "evidence": null
     }
   ]
 }
