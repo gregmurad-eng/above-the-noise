@@ -854,6 +854,18 @@
       "graded_on": null,
       "verdict": null,
       "evidence": null
+    },
+    {
+      "id": "2026-12-09-1",
+      "date": "2026-12-09",
+      "call": "At least one additional frontier lab (OpenAI, Google DeepMind, Meta, or a major Chinese lab) will publicly update its model usage policy to explicitly prohibit cryptanalysis use, mirroring Anthropic's 8 December 2026 cyber-safeguards announcement.",
+      "basis": "Anthropic's 8 Dec 2026 cryptanalysis usage-policy update, the 5 Dec joint Anthropic/OpenAI cryptography statement, NATO Secretary-General Rutte's 7 Dec warning that AI may compromise alliance encryption sooner than quantum timelines assumed, and Microsoft president Brad Smith's 8 Dec Congressional appeal for binding frontier-AI safety law in the first half of 2027.",
+      "horizon": "2027-02-03",
+      "test": "By 2027-02-03, at least one frontier lab other than Anthropic (OpenAI, Google DeepMind, Meta, Mistral, DeepSeek, Qwen, Moonshot, MiniMax, or comparable) publishes a usage-policy, acceptable-use, or model-policy update explicitly prohibiting use of its models for breaking widely used cryptography or developing novel cryptanalytic methods, evidenced by that lab's own official docs, changelog, or policy page.",
+      "status": "OPEN",
+      "graded_on": null,
+      "verdict": null,
+      "evidence": null
     }
   ]
 }
