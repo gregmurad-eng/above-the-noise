@@ -634,10 +634,10 @@
       "basis": "Anthropic launched its IPO roadshow on 2026-11-10 at a 70-to-78-dollar band for 825M shares, and the same filing names seven firms (Google, Nvidia, AMD and Microsoft among them) as buyers of 26 billion dollars in Class N shares. A capital loop in which named compute suppliers are also named equity buyers is now the briefs organizing fact; the test is whether that loop shows up on the other side of the balance sheet in a primary disclosure, not just in the S-1.",
       "horizon": "2026-12-10",
       "test": "By 2026-12-10, at least one of Google, Nvidia, AMD or Microsoft publishes a primary-source disclosure (8-K, 10-Q, annual report, earnings release, or official investor communication) that both names Anthropic as a counterparty AND states a specific dollar or compute commitment flowing to Anthropic. A press release that merely references leading AI customers without naming Anthropic does not count.",
-      "status": "OPEN",
-      "graded_on": null,
-      "verdict": null,
-      "evidence": null
+      "status": "GRADED",
+      "graded_on": "2026-12-10",
+      "verdict": "HIT",
+      "evidence": "Nvidia Corp filed its Form 10-Q for the quarter ended October 25, 2026 with the SEC on December 9, 2026 (accession 0001045810-26-000101). The filing is a primary-source disclosure that names Anthropic as a counterparty and states a specific dollar commitment: Nvidia has an agreement to invest up to $10 billion in Anthropic (primary: https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm ). This clears the test: a named chip-vendor counterparty from the Nov 10 placement disclosed a reciprocal dollar commitment flowing to Anthropic in a primary SEC filing within the four-week window."
     },
     {
       "id": "2026-11-13-1",
@@ -862,6 +862,18 @@
       "basis": "Anthropic's 8 Dec 2026 cryptanalysis usage-policy update, the 5 Dec joint Anthropic/OpenAI cryptography statement, NATO Secretary-General Rutte's 7 Dec warning that AI may compromise alliance encryption sooner than quantum timelines assumed, and Microsoft president Brad Smith's 8 Dec Congressional appeal for binding frontier-AI safety law in the first half of 2027.",
       "horizon": "2027-02-03",
       "test": "By 2027-02-03, at least one frontier lab other than Anthropic (OpenAI, Google DeepMind, Meta, Mistral, DeepSeek, Qwen, Moonshot, MiniMax, or comparable) publishes a usage-policy, acceptable-use, or model-policy update explicitly prohibiting use of its models for breaking widely used cryptography or developing novel cryptanalytic methods, evidenced by that lab's own official docs, changelog, or policy page.",
+      "status": "OPEN",
+      "graded_on": null,
+      "verdict": null,
+      "evidence": null
+    },
+    {
+      "id": "2026-12-10-1",
+      "date": "2026-12-10",
+      "call": "Google's December 9 move -- a single enterprise Workspace agent that routes to Claude Opus 5.5, Claude Sonnet 5.5 and (next week) OpenAI models inside the Gemini agent UI, with Kurian framing multi-model orchestration as 'cost optimization for intelligence' -- forces a second enterprise hyperscaler to make the same product-level decision. Within five weeks, at least one of Microsoft, Amazon, Oracle, Salesforce or ServiceNow publicly names a direct competitor's frontier model as a selectable option inside its own flagship enterprise AI agent product (not merely as a passthrough listing in a model marketplace like Bedrock or Azure AI Foundry).",
+      "basis": "Thomas Kurian's December 9 Google Cloud blog made Claude 5.5 a first-class option inside the Gemini agent itself, with OpenAI to follow the week of December 15 -- the first time a hyperscaler has shipped a competitor's model inside its own agent UI rather than inside a developer-facing marketplace. Pichai cited 90% Fortune 100 adoption of Gemini and 100M+ seats. The lead-item framing is that enterprise distribution is now competing for 'universal agent' status, which only works if a buyer can swap frontier model vendors without leaving the agent.",
+      "horizon": "2027-01-14",
+      "test": "By 2027-01-14, a primary-source press release, product page, product blog post, or SEC filing from Microsoft (365 Copilot, Copilot Chat, or Copilot Studio), Amazon (Amazon Q Business or Amazon Q Developer), Oracle (Oracle AI Agent Studio), Salesforce (Agentforce), or ServiceNow (Now Assist / AI Agents) that explicitly names at least one of Anthropic Claude, Google Gemini, Mistral, or xAI Grok as a selectable, first-party model option inside the named enterprise agent product's own agent-routing UI or configuration. HIT if such a primary source exists; MISS if the window closes without it. UNSETTLED only if the sole candidate is an announcement whose language leaves genuine ambiguity about whether the competitor model is routable inside the agent product itself versus merely available in a separate developer marketplace.",
       "status": "OPEN",
       "graded_on": null,
       "verdict": null,
