@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Above The Noise &mdash; 10 December 2026</title>
+<style>
+  :root {
+    --bg: #0d0a06;
+    --accent: #c9a84c;
+    --text: #e0d4b8;
+    --muted: #8a7f6a;
+    --miss: #b55858;
+    --unsettled: #8a8070;
+    --rule: #2a2418;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: Georgia, 'Times New Roman', serif; line-height: 1.55; max-width: 100%; overflow-x: hidden; }
+  body { padding: 24px 28px 80px; max-width: 760px; margin: 0 auto; font-size: 17px; }
+  h1 { font-size: 40px; letter-spacing: 0.5px; margin: 10px 0 2px; color: var(--accent); font-weight: normal; }
+  .tagline { color: var(--muted); font-style: italic; font-size: 15px; margin: 0 0 6px; }
+  .dateline { color: var(--muted); font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 20px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+  h2 { font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); border-top: 1px solid var(--rule); padding-top: 24px; margin-top: 32px; margin-bottom: 14px; font-weight: normal; }
+  h3 { font-size: 22px; margin: 0 0 8px; color: var(--text); font-weight: normal; line-height: 1.3; }
+  h3 a { color: var(--text); text-decoration: none; border-bottom: 1px dotted var(--accent); }
+  h3 a:hover { color: var(--accent); }
+  p { margin: 0 0 12px; }
+  a { color: var(--accent); }
+  blockquote { border-left: 3px solid var(--accent); margin: 14px 0; padding: 4px 16px; color: var(--text); font-style: italic; font-size: 17px; }
+  .sowhat { color: var(--accent); font-style: italic; font-size: 16px; margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--rule); }
+  .sowhat::before { content: "So what: "; color: var(--accent); font-weight: bold; font-style: normal; letter-spacing: 1px; }
+  .item { margin-bottom: 26px; }
+  .outlet { color: var(--muted); font-size: 14px; }
+  .signal { background: #15100a; border: 1px solid var(--accent); padding: 18px 22px; margin: 14px 0; font-size: 17px; }
+  .signal p:last-child { margin-bottom: 0; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; background: #15100a; border: 1px solid var(--rule); padding: 12px 16px; margin: 0 0 18px; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; min-height: 44px; }
+  .bar a, .bar .next { color: var(--accent); text-decoration: none; white-space: nowrap; padding: 10px 6px; display: inline-flex; align-items: center; min-height: 44px; }
+  .bar .next { color: var(--muted); cursor: default; }
+  .nav-mid { display: inline-flex; gap: 0; flex-wrap: wrap; }
+  .nav-mid a { color: var(--accent); margin: 0 9px; white-space: nowrap; }
+  .listen { display: inline-block; background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 12px 20px; font-family: inherit; font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; margin: 10px 0 20px; min-height: 44px; }
+  .listen:hover { background: var(--accent); color: var(--bg); }
+  .ledger-row { border-top: 1px solid var(--rule); padding: 10px 0; }
+  .ledger-row:first-child { border-top: none; }
+  .verdict-hit { color: var(--accent); font-weight: bold; letter-spacing: 2px; }
+  .verdict-miss { color: var(--miss); font-weight: bold; letter-spacing: 2px; }
+  .verdict-unsettled { color: var(--unsettled); font-weight: bold; letter-spacing: 2px; }
+  .verdict-open { color: var(--muted); font-weight: bold; letter-spacing: 2px; }
+  .score { font-size: 15px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+  .score strong { color: var(--accent); font-size: 18px; }
+  .cite { font-size: 12px; vertical-align: super; line-height: 0; }
+  .cite a { color: var(--accent); text-decoration: none; padding: 6px 4px; margin: -6px -4px; display: inline-block; }
+  ol.sources { padding-left: 24px; font-size: 15px; color: var(--muted); }
+  ol.sources li { margin: 8px 0; }
+  ol.sources a { color: var(--text); }
+  .tier { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); margin-left: 6px; }
+  footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
+  @media (max-width: 480px) {
+    body { padding: 18px 16px 60px; font-size: 16px; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 14px; }
+    h3 { font-size: 19px; }
+    .dateline { font-size: 14px; }
+    .bar { font-size: 14px; padding: 10px 12px; gap: 8px 10px; }
+    .bar a, .bar .next { padding: 10px 4px; }
+    .nav-mid a { margin: 0 6px; }
+    .outlet, .score { font-size: 14px; }
+    ol.sources { font-size: 14px; }
+    blockquote { padding: 4px 12px; font-size: 16px; }
+    .signal { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Above The Noise</h1>
+  <p class="tagline">AI &amp; Tech &middot; Signal over noise</p>
+  <p class="dateline">Thursday, 10 December 2026</p>
+</header>
+
+<nav class="bar">
+  <a href="2026-12-09.html">&larr; YESTERDAY</a>
+  <span class="nav-mid"><a href="./">Today</a><a href="archive.html">Archive</a></span>
+  <span class="next">TOMORROW &rarr;</span>
+</nav>
+
+<button class="listen" id="listenBtn" onclick="toggleSpeech()">&#9654; Listen (~4 min)</button>
+
+<h2>Lead Story</h2>
+
+<div class="item">
+  <h3><a href="https://cloud.google.com/blog/products/workspace/gemini-agent-global-launch">Google's &ldquo;universal agent for work&rdquo; goes global &mdash; and runs Claude today, OpenAI next week</a></h3>
+  <p class="outlet">&mdash; Google Cloud (Thomas Kurian blog post) &middot; 9 December 2026</p>
+  <p>Google began a phased global rollout of the Gemini agent to Workspace and Cloud customers on 9 December, and quietly turned its own enterprise product into a <em>multi&#8209;vendor</em> agent in the process.<sup class="cite"><a href="#s1">[1]</a></sup> Administrators can now add Anthropic's Claude Opus 5.5 and Claude Sonnet 5.5 as selectable models inside the Gemini agent itself, and OpenAI models begin rolling out inside the same agent &ldquo;in preview next week.&rdquo;<sup class="cite"><a href="#s2">[2]</a></sup> The agent is wired into Gmail's AI Inbox, Chat, Docs, Sheets, Slides and Drive, and ships alongside a new class of smaller, single-purpose agents called &ldquo;minis&rdquo; that get their own Workspace account and email address.<sup class="cite"><a href="#s3">[3]</a></sup></p>
+  <p>The scale claim is the pressure on everyone else: Pichai said &ldquo;nearly 90% of the Fortune 100 uses Gemini&rdquo; and Google has sold &ldquo;more than 100 million seats for knowledge work.&rdquo;<sup class="cite"><a href="#s4">[4]</a></sup> Kurian, in his own post, framed the multi-model piece plainly &mdash; multi-model orchestration is &ldquo;cost optimization for intelligence,&rdquo; and buyers should &ldquo;delegate an outcome and come back to finished work.&rdquo;<sup class="cite"><a href="#s1">[1]</a></sup></p>
+  <p>The shift that matters is not technical. Hyperscalers have hosted rival models in their developer marketplaces for years &mdash; Anthropic on Bedrock, OpenAI on Azure Foundry, everyone on Vertex. What Google did on 9 December is push rival frontier models <em>into its own branded enterprise agent UI</em>, as a first-class product toggle. &ldquo;Which model should answer this?&rdquo; is now a setting inside the Gemini agent, not a decision made somewhere up the stack. That reframes what the Gemini agent actually sells: not a Google model, but a distribution channel into 100M+ Workspace seats that happens to default to Gemini.</p>
+  <p>For Anthropic, whose IPO closed last month on a $1.4T valuation, this is distribution it did not have to build; for OpenAI it is distribution inside its most important competitor's product. For Microsoft 365 Copilot, Amazon Q, Salesforce Agentforce and ServiceNow AI Agents it is a dare: ship your own &ldquo;universal agent&rdquo; or concede that Google is now the meta-platform.</p>
+  <p class="sowhat">Design your agent integrations today for the &ldquo;router&rdquo; architecture, not the &ldquo;one house model&rdquo; architecture &mdash; your enterprise buyer in 2027 is going to want the Claude-or-Gemini-or-GPT toggle inside the agent you're selling them, and retrofitting that later will cost you the deal.</p>
+</div>
+
+<h2>The Briefs</h2>
+
+<div class="item">
+  <h3><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748">Microsoft NemesIIS: one unauthenticated HTTP request, remote code execution on IIS and ASP.NET</a></h3>
+  <p class="outlet">&mdash; Microsoft Security Response Center / CISA KEV &middot; 9 December 2026</p>
+  <p>Microsoft's December Patch Tuesday fixed over 1,300 vulnerabilities, led by NemesIIS (CVE&#8209;2026&#8209;142748), a critical pre-authentication RCE in Microsoft IIS and &ldquo;classic&rdquo; ASP.NET that affects .NET Framework 3.5 and 4.6.2 through 4.8.1 on Windows Server 2016&ndash;2025 and a wide range of Windows 10/11 releases.<sup class="cite"><a href="#s5">[5]</a></sup> CISA added it to the Known Exploited Vulnerabilities catalog on 9 December with a 12 December remediation deadline for Federal Civilian Executive Branch agencies.<sup class="cite"><a href="#s6">[6]</a></sup></p>
+  <p class="sowhat">If you run any .NET on IIS at the edge, treat 12 December as a hard wall &mdash; patch before then, assume pre-auth exploitation is in the wild, and audit any public-facing ASP.NET surface your AI agents have been told to crawl or scrape.</p>
+</div>
+
+<div class="item">
+  <h3><a href="https://my.f5.com/manage/s/article/K000163962">F5 critical BIG-IP RCE and AI Guardrails SSRF &mdash; both pulled into CISA KEV same day</a></h3>
+  <p class="outlet">&mdash; F5 (K000163962) / The Hacker News &middot; 9 December 2026</p>
+  <p>F5 disclosed two actively exploited flaws: a critical remote-code-execution bug in BIG-IP (CVE&#8209;2026&#8209;145717) and an SSRF in the web interface of F5 AI Guardrails and F5 AI Red Team (CVE&#8209;2026&#8209;144435) that lets an attacker reach internal network services from the guardrail layer itself.<sup class="cite"><a href="#s7">[7]</a></sup> CISA added both to KEV on 9 December with a 12 December fix deadline.<sup class="cite"><a href="#s8">[8]</a></sup></p>
+  <p class="sowhat">If an AI security product is sitting between your agents and your internal network, that is now a server-side-request-forgery pivot &mdash; the guardrail layer is not just a filter, it is a network participant and needs the same egress controls as your model gateway.</p>
+</div>
+
+<div class="item">
+  <h3><a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm">Nvidia's 9 December 10&#8209;Q confirms the Anthropic capital loop in a primary filing</a></h3>
+  <p class="outlet">&mdash; U.S. Securities and Exchange Commission (NVDA 10&#8209;Q, FY27 Q3) &middot; 9 December 2026</p>
+  <p>Nvidia filed its Form 10&#8209;Q for the quarter ended 25 October with the SEC on 9 December. The filing names Anthropic as a counterparty and discloses Nvidia's agreement to invest up to $10 billion in the lab, alongside $390 billion of aggregate supply and capacity commitments across the business.<sup class="cite"><a href="#s9">[9]</a></sup> That is exactly the &ldquo;other side of the balance sheet&rdquo; disclosure the market has been waiting for since Anthropic's 10 November S&#8209;1/A named its own compute suppliers as $26B equity buyers.</p>
+  <p class="sowhat">If your model-vendor counterparty risk analysis still assumes Anthropic, Nvidia, Google and AMD are at arm's length, rewrite it &mdash; a primary SEC filing now proves the capital loop, and a stress event at any one of them is now a correlated event at all four.</p>
+</div>
+
+<div class="item">
+  <h3><a href="https://www.anthropic.com/news/claude-async-tools-ga">Anthropic Claude Async Tools goes GA &mdash; agents can now wait minutes-to-hours without a live connection</a></h3>
+  <p class="outlet">&mdash; Anthropic &middot; 9 December 2026</p>
+  <p>Anthropic promoted Async Tools to General Availability on 9 December, requiring Claude Opus 4.8 or newer. The feature lets a Claude agent dispatch a long-running tool call and resume the conversation when the result arrives, rather than holding an HTTP connection open for the duration.<sup class="cite"><a href="#s10">[10]</a></sup> The same release shipped a related &ldquo;Explore&rdquo; beta that turns Claude artifacts into a reusable shared library across conversations.</p>
+  <p class="sowhat">Rebuild any long-horizon agent you have been faking with polling loops around a synchronous tool wrapper &mdash; the primitive you wanted is now in the API, and every hour of agent wall-clock time you pay for a hanging connection is money you are lighting on fire.</p>
+</div>
+
+<div class="item">
+  <h3><a href="https://digital-strategy.ec.europa.eu/en/policies/european-approach-artificial-intelligence">EU AI Act transparency clock: pre-market GenAI systems must now mark their output</a></h3>
+  <p class="outlet">&mdash; European Commission &middot; 2 December 2026 (compliance deadline)</p>
+  <p>The transparency grace period under the EU AI Act for generative AI systems placed on the EU market before 2 August 2026 ended on 2 December. Providers of in-scope systems must now use machine&#8209;readable marking on generative output; two further bans took effect the same day on &ldquo;nudifier&rdquo; tools and AI&#8209;generated child sexual abuse material.<sup class="cite"><a href="#s11">[11]</a></sup></p>
+  <p class="sowhat">If your product ships text, image or audio into the EU and you have not emitted C2PA or SynthID-style provenance by now, you are already out of compliance for an in-market system &mdash; shipping the marker is a this-week task, not a roadmap item.</p>
+</div>
+
+<h2>Model Watch</h2>
+
+<div class="item">
+  <h3><a href="https://ai.meta.com/research/publications/universal-brain-model/">Meta FAIR &mdash; Universal Brain Model (open weights, noncommercial)</a></h3>
+  <p class="outlet">&mdash; Meta FAIR / GitHub (facebookresearch/universal-brain) &middot; 9 December 2026</p>
+  <p>Single foundation model reading EEG, MEG, intracranial EEG, fMRI and fNIRS through per-device input layers; pretrained on 113,000 hours of brain recordings across 526 studies and 35,000+ participants. Meta reports #1 rank on every device of the NeuralBench benchmark (74 tasks, 60 competing models) and 79% sleep-staging accuracy. Four checkpoints released under a noncommercial license; the larger &ldquo;Large&rdquo; model that topped benchmarks is <em>not</em> released.<sup class="cite"><a href="#s12">[12]</a></sup></p>
+  <p class="sowhat">If you were planning to train a device-specific brain decoder, test this encoder first &mdash; the noncommercial license rules out production, but it is almost certainly a better starting point than scratch for research prototypes, and the Large-model gap is a clear signal of where the next round of commercial neuro foundation models will land.</p>
+</div>
+
+<div class="item">
+  <h3><a href="https://cohere.com/blog/transcribe-2">Cohere Transcribe 2 &amp; Transcribe 2 Nano (Apache 2.0, open weights)</a></h3>
+  <p class="outlet">&mdash; Cohere &middot; 7 December 2026</p>
+  <p>Two open-weight speech-to-text models covering 14 languages; full model ~2B params, Nano 450M (small enough to run on a laptop or phone). Reported 4.39% English word-error rate across seven public datasets, with Transcribe 2 running &gt;8,700&times; real time and Nano &gt;20,000&times; real time. Apache 2.0, downloadable weights plus API.<sup class="cite"><a href="#s13">[13]</a></sup></p>
+  <p class="sowhat">For any transcription step in your agent pipeline that is still calling a closed-weight API, do a one-day bake-off &mdash; if Nano is within 1pt WER of your incumbent, you can ship it on-device and delete a per-minute line item entirely.</p>
+</div>
+
+<div class="item">
+  <h3><a href="https://qwenlm.github.io/">Alibaba Qwen4&#8209;Max</a></h3>
+  <p class="outlet">&mdash; Alibaba &middot; 7 December 2026</p>
+  <p>Flagship MoE multimodal model in the Qwen4 line; Alibaba's top-end entry released days after the Qwen4 35B A3B drop (4 December). Positioned as Alibaba's response to the Dec 7&ndash;8 window of frontier releases from Western labs.<sup class="cite"><a href="#s14">[14]</a></sup></p>
+  <p class="sowhat">If your evals have not re-run against Qwen4&#8209;Max this week, your China-market cost-per-token baseline is stale &mdash; Qwen is now shipping flagship releases on the same weekly cadence as Anthropic and OpenAI.</p>
+</div>
+
+<div class="item">
+  <h3><a href="https://moonshot.ai/">Moonshot AI Kimi&#8209;K3.1&#8209;Pro</a></h3>
+  <p class="outlet">&mdash; Moonshot AI &middot; 8 December 2026</p>
+  <p>Large-scale post-trained variant of Kimi K3 with substantially increased post-training compute; one of three Chinese frontier releases (DeepSeek, MiniMax, Qwen) in the 1&ndash;8 December window designed around chip-supply constraints via system and training optimisations rather than raw hardware.<sup class="cite"><a href="#s15">[15]</a></sup></p>
+  <p class="sowhat">The Chinese open-weight tier is now releasing &ldquo;Pro&rdquo; variants on a two-week cadence; if your open-weight backstop in an agent fallback chain is still a 2026-Q3 model, you are behind on both quality and price-per-token.</p>
+</div>
+
+<h2>Voices</h2>
+
+<p><strong>Simon Willison</strong> &mdash; developer, co-creator of Django, and one of the most-read independent practitioners writing about LLMs &mdash; in his 7 December essay <em><a href="https://simonwillison.net/2026/Dec/7/llm-ui-smells/">LLM UI Smells &amp; How to Avoid Them</a></em>.<sup class="cite"><a href="#s16">[16]</a></sup></p>
+<p>Willison catalogued a growing list of visual tells that an interface was generated by an LLM rather than designed by a human &mdash; the ALL-CAPS &ldquo;eyebrow&rdquo; subheadings Claude likes to put above sections, the reassuring copy that leaks model-context assumptions (&ldquo;all files processed locally in your browser&rdquo; appearing on pages that do no such thing), and the nested &ldquo;fingernail&rdquo; cards-inside-cards that models reach for when asked to produce a dashboard. The piece reads as a style guide in reverse: the smells tell you what the model <em>defaults</em> to when it has no taste signal, which is exactly where a small amount of human direction gives the largest return. Posted days before Google turned its Workspace agent into a multi-model router, this is also quietly the UX risk of 2027 &mdash; every enterprise that ships agent-generated UI now needs an opinion on which of these defaults to overwrite.</p>
+<p class="sowhat">Add Willison's smell list to your design-review checklist and to any eval you run on agent-generated UI output &mdash; detecting the four or five tells automatically is a 2-hour job, and it catches the class of regression your taste reviewer will otherwise burn a full afternoon on.</p>
+
+<h2>Today's Signal</h2>
+
+<div class="signal">
+  <p>When Google ships Claude and OpenAI <em>inside</em> its own agent, two things flip. The first is obvious: the hyperscaler's enterprise agent becomes a vendor-neutral distribution channel, not a vehicle for the house model. The second is quieter and matters more: the frontier lab's product moat shrinks to the wrapper, not the weights. Anthropic and OpenAI get 100 million new seats of distribution they did not have to build, and in exchange their user loyalty now routes through a competitor's UI.</p>
+  <p>The capital-loop disclosure in Nvidia's 10&#8209;Q on the same day makes the picture complete: the chip supplier is an equity holder, the hyperscaler is a reseller, and the lab is a tenant. Every dollar in this ecosystem now shows up on three balance sheets. Pacing debates and alignment statements got the airtime this quarter; the structural news is that the business model collapsed into a triangle.</p>
+</div>
+
+<h2>The Ledger</h2>
+
+<p class="score"><strong>Season 1 &middot; 19&#8209;29</strong> &nbsp;&middot;&nbsp; 3 unsettled &nbsp;&middot;&nbsp; first call logged 2026-08-13</p>
+
+<div class="ledger-row">
+  <p><span class="verdict-hit">HIT</span> &nbsp; <strong>2026-11-12-1</strong> &mdash; graded today.</p>
+  <p><em>Call:</em> within four weeks, at least one hyperscaler or chip vendor named in Anthropic's $26B private placement (Google, Nvidia, AMD, Microsoft) will disclose a reciprocal AI-services or compute commitment back to Anthropic in a primary source.</p>
+  <p><em>Evidence:</em> Nvidia filed its Form 10&#8209;Q for the quarter ended 25 October 2026 with the SEC on 9 December 2026, naming Anthropic as a counterparty and disclosing Nvidia's agreement to invest up to $10 billion in the lab &mdash; a primary-source confirmation of the capital loop from the chip-vendor side of the balance sheet, inside the four-week window. <a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm">SEC primary &middot; NVDA 10-Q Q3 FY27</a></p>
+</div>
+
+<div class="ledger-row">
+  <p><span class="verdict-open">OPEN</span> &nbsp; <strong>2026-12-10-1</strong> &middot; horizon <strong>2027&#8209;01&#8209;14</strong></p>
+  <p><em>Call:</em> within five weeks, at least one of Microsoft, Amazon, Oracle, Salesforce or ServiceNow publicly names a direct competitor's frontier model (Claude, Gemini, Mistral, or Grok) as a selectable first-party option <em>inside</em> its own flagship enterprise AI agent product's UI &mdash; not merely as a passthrough listing in a model marketplace like Bedrock or Azure AI Foundry.</p>
+  <p><em>Test:</em> a primary-source press release, product page, product blog or SEC filing from Microsoft 365 Copilot / Copilot Studio, Amazon Q (Business or Developer), Oracle AI Agent Studio, Salesforce Agentforce, or ServiceNow Now Assist that explicitly names a competing frontier model as selectable inside the agent product's own routing UI. HIT if such a source exists on or before 2027&#8209;01&#8209;14.</p>
+</div>
+
+<h2>Sources</h2>
+
+<ol class="sources">
+  <li id="s1"><a href="https://cloud.google.com/blog/products/workspace/gemini-agent-global-launch">Google Cloud &mdash; &ldquo;Gemini agent for business goes global&rdquo; (Thomas Kurian)</a> <span class="tier">primary</span></li>
+  <li id="s2"><a href="https://venturebeat.com/orchestration/google-launches-its-gemini-agent-for-workspace-with-support-for-anthropic-openai-and-new-minis-for-individual-employees">VentureBeat &mdash; Google launches Gemini Agent for Workspace with Anthropic, OpenAI and &ldquo;Minis&rdquo;</a> <span class="tier">tier-1</span></li>
+  <li id="s3"><a href="https://siliconangle.com/2026/12/09/google-just-unleashed-gemini-agent-to-transform-the-way-people-get-work-done/">SiliconANGLE &mdash; Google unleashes Gemini agent to transform knowledge work</a> <span class="tier">trade</span></li>
+  <li id="s4"><a href="https://www.constellationr.com/insights/news/google-clouds-gemini-agent-minis-starts-rollout-businesses">Constellation Research &mdash; Fortune 100 adoption and 100M+ seat claims</a> <span class="tier">trade</span></li>
+  <li id="s5"><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748">Microsoft Security Response Center &mdash; CVE-2026-142748 (NemesIIS)</a> <span class="tier">primary</span></li>
+  <li id="s6"><a href="https://www.helpnetsecurity.com/2026/12/09/nemesiis-cve-2026-142748-december-2026-patch-tuesday/">HelpNetSecurity &mdash; NemesIIS one-request RCE, CISA KEV listing</a> <span class="tier">trade</span></li>
+  <li id="s7"><a href="https://my.f5.com/manage/s/article/K000163962">F5 Security Advisory K000163962 &mdash; CVE-2026-144435 (AI Guardrails SSRF)</a> <span class="tier">primary</span></li>
+  <li id="s8"><a href="https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html">The Hacker News &mdash; F5 actively exploited flaws, BIG-IP and AI Guardrails</a> <span class="tier">trade</span></li>
+  <li id="s9"><a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm">U.S. SEC &mdash; NVIDIA Corp Form 10-Q (Q3 FY27, filed 9 December 2026)</a> <span class="tier">primary</span></li>
+  <li id="s10"><a href="https://www.anthropic.com/news/claude-async-tools-ga">Anthropic &mdash; Claude Async Tools GA announcement</a> <span class="tier">primary</span></li>
+  <li id="s11"><a href="https://digital-strategy.ec.europa.eu/en/policies/european-approach-artificial-intelligence">European Commission &mdash; European approach to artificial intelligence (AI Act transparency timeline)</a> <span class="tier">primary</span></li>
+  <li id="s12"><a href="https://github.com/facebookresearch/universal-brain">Meta FAIR &mdash; Universal Brain Model, GitHub repo and model card</a> <span class="tier">primary</span></li>
+  <li id="s13"><a href="https://cohere.com/blog/transcribe-2">Cohere &mdash; Transcribe 2 and Nano open-weight release post</a> <span class="tier">primary</span></li>
+  <li id="s14"><a href="https://qwenlm.github.io/">Alibaba &mdash; Qwen4-Max release page (Qwen team)</a> <span class="tier">primary</span></li>
+  <li id="s15"><a href="https://moonshot.ai/">Moonshot AI &mdash; Kimi-K3.1-Pro</a> <span class="tier">primary</span></li>
+  <li id="s16"><a href="https://simonwillison.net/2026/Dec/7/llm-ui-smells/">Simon Willison &mdash; LLM UI Smells &amp; How to Avoid Them</a> <span class="tier">practitioner</span></li>
+</ol>
+
+<nav class="bar">
+  <a href="2026-12-09.html">&larr; YESTERDAY</a>
+  <span class="nav-mid"><a href="./">Today</a><a href="archive.html">Archive</a></span>
+  <span class="next">TOMORROW &rarr;</span>
+</nav>
+
+<footer>
+  Content is AI-synthesized. Links point to original sources.
+</footer>
+
+<script>
+const S = "Above The Noise, Thursday, December 10th, 2026. Signal over noise. Today's lead. Google began a phased global rollout of its Gemini agent to Workspace and Cloud customers on December 9th, and in the process turned its own enterprise product into a multi-vendor agent. Administrators can now add Anthropic's Claude Opus 5-point-5 and Claude Sonnet 5-point-5 as selectable models inside the Gemini agent itself, and OpenAI models begin rolling out inside the same agent next week. Thomas Kurian framed multi-model orchestration as, quote, cost optimization for intelligence, end quote. Pichai said nearly ninety percent of the Fortune 100 uses Gemini and Google has sold over 100 million seats. The real shift is not technical. Hyperscalers have hosted rival models in developer marketplaces for years. What Google did on December 9th is push rival frontier models into its own branded enterprise agent UI, as a first-class product toggle. For Anthropic and OpenAI this is distribution they did not have to build. For Microsoft 365 Copilot, Amazon Q, Salesforce Agentforce and ServiceNow AI Agents, it is a dare: ship your own universal agent or concede Google as the meta-platform. The briefs. One. Microsoft's December Patch Tuesday fixed over 1,300 vulnerabilities, led by NemesIIS, a critical pre-authentication remote code execution bug in Microsoft I-I-S and classic A-S-P dot NET. CISA added it to the Known Exploited Vulnerabilities catalog on December 9th with a December 12th remediation deadline. Two. F5 disclosed two actively exploited flaws: a critical remote code execution in BIG-IP and a server-side request forgery in the web interface of F5 AI Guardrails that lets an attacker reach internal network services from the guardrail layer itself. Both pulled into CISA KEV the same day. Three. Nvidia filed its Form 10-Q with the SEC on December 9th. The filing names Anthropic as a counterparty and discloses Nvidia's agreement to invest up to 10 billion dollars in the lab, alongside 390 billion dollars of aggregate supply and capacity commitments. That is the other-side-of-the-balance-sheet confirmation of the Anthropic capital loop, in a primary filing. Four. Anthropic promoted Claude Async Tools to General Availability on December 9th. Agents can now dispatch a long-running tool call and resume the conversation when the result arrives, rather than holding an H-T-T-P connection open. Five. The EU AI Act transparency grace period ended December 2nd. Providers of pre-market generative systems must now use machine-readable marking on generative output. Model watch. Meta FAIR released Universal Brain Model on December 9th: a single foundation model reading E-E-G, M-E-G, intracranial E-E-G, f-M-R-I, and f-N-I-R-S, pretrained on 113,000 hours of recordings. Four checkpoints under a noncommercial license; the larger benchmark-topping model is not released. Cohere released Transcribe 2 and Transcribe 2 Nano on December 7th, two open-weight speech-to-text models covering 14 languages, Apache 2-point-0. Alibaba shipped Qwen 4 Max and Moonshot shipped Kimi K3-point-1 Pro. The Chinese open-weight tier is now releasing Pro variants on a two-week cadence. Voices. Simon Willison, developer and co-creator of Django, catalogued the visual tells of LLM-generated interfaces in a December 7th essay titled L-L-M U-I Smells and How to Avoid Them: the all-caps subheadings Claude likes, the reassuring copy that leaks model-context assumptions, nested cards-inside-cards. The piece reads as a style guide in reverse. Today's signal. When Google ships Claude and OpenAI inside its own agent, two things flip. The hyperscaler's enterprise agent becomes a vendor-neutral distribution channel. And the frontier lab's product moat shrinks to the wrapper, not the weights. The capital-loop disclosure in Nvidia's 10-Q on the same day makes the picture complete: chip supplier is an equity holder, hyperscaler is a reseller, lab is a tenant. Every dollar shows up on three balance sheets. The ledger. Season 1, 19 and 29, three unsettled. Today's graded call: November 12th 2026 call, hit. Nvidia's December 9th 10-Q confirms the Anthropic capital loop in a primary filing. New call today: within five weeks, at least one of Microsoft, Amazon, Oracle, Salesforce or ServiceNow publicly names a direct competitor's frontier model as a selectable first-party option inside its own flagship enterprise AI agent product. Horizon January 14th 2027. That is the signal for today. Content is A-I synthesized. Links point to original sources.";
+
+let utterance = null;
+let speaking = false;
+
+function pickVoice() {
+  const voices = window.speechSynthesis.getVoices();
+  const preferred = voices.find(v => /Daniel/i.test(v.name));
+  if (preferred) return preferred;
+  const alex = voices.find(v => /Alex/i.test(v.name));
+  if (alex) return alex;
+  const en = voices.find(v => /en[-_]/i.test(v.lang));
+  return en || voices[0];
+}
+
+function toggleSpeech() {
+  const btn = document.getElementById('listenBtn');
+  if (speaking) {
+    window.speechSynthesis.cancel();
+    speaking = false;
+    btn.innerHTML = '&#9654; Listen (~4 min)';
+    return;
+  }
+  utterance = new SpeechSynthesisUtterance(S);
+  utterance.rate = 0.93;
+  utterance.pitch = 1.0;
+  const voice = pickVoice();
+  if (voice) utterance.voice = voice;
+  utterance.onend = () => { speaking = false; btn.innerHTML = '&#9654; Listen (~4 min)'; };
+  utterance.onerror = () => { speaking = false; btn.innerHTML = '&#9654; Listen (~4 min)'; };
+  window.speechSynthesis.speak(utterance);
+  speaking = true;
+  btn.innerHTML = '&#9632; Stop';
+}
+
+if (typeof speechSynthesis !== 'undefined') {
+  speechSynthesis.onvoiceschanged = () => {};
+}
+</script>
+
+</body>
+</html>
